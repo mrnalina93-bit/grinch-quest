@@ -164,26 +164,53 @@ function loadPreview(c){
  pv.onload=()=>{let doc=pv.contentDocument;
  if(c==='ege'){
  eGroups.forEach(([a,b,title],g)=>{let end=doc.getElementById('b'+b);if(!end)return;let dest=b<3||b>=33?end.closest('section'):end.closest('section')||end;
- let box=doc.createElement('div');box.id='groupAM'+g;box.style='margin:16px 0;padding:16px;background:#fffdf5;border-radius:12px;color:#153e37;font:16px/1.5 system-ui;border:1px solid #c7d9ca';dest.after(box)});
+ let box=doc.createElement('div');box.id='groupAM'+g;box.hidden=true;box.style='margin:16px 0;padding:16px;background:#fffdf5;border-radius:12px;color:#153e37;font:16px/1.5 system-ui;border:1px solid #c7d9ca';dest.after(box)});
  }else{
  let node=doc.getElementById('main');if(node)new MutationObserver(()=>{let a=doc.querySelector('.navbtn.act');if(!a)return;let g=Array.from(doc.querySelectorAll('.navbtn')).indexOf(a);if(g>=0&&+el('part').value!==g){el('part').value=g;render()}}).observe(node,{childList:true});
  }
  inlineAM()};
  pv.src='view-'+c+'.html?v=4'
 }
+const pupilCountAM=new Intl.PluralRules('ru');
+function wordCountsAM(start,end,attempt){
+ // Only worksheet labels and aggregated counts cross into the projected worksheet.
+ const counts=new Map();
+ for(const {log} of Object.values(real)){
+  const mistakes=new Set();
+  for(let i=start;i<=end;i++){
+   const fields=meta[i]?.[1],values=log[i]?.[attempt];
+   if(!fields||!values||values.length!==fields.length)continue;
+   fields.forEach((field,j)=>{
+    const v=values[j];
+    if(field[3]||!v?.trim()||good(v,field))return;
+    // The letter and its verb or conjugation describe the same word.
+    const context=field[2]?.trim();
+    const key=context?context.replace(/^\d+\.\s+/,''):label(i,j);
+    if(key)mistakes.add(key);
+   });
+  }
+  for(const key of mistakes)counts.set(key,(counts.get(key)||0)+1);
+ }
+ return Array.from(counts).sort((a,b)=>b[1]-a[1]);
+}
 function inlineAM(){
  if(courseAM!=='ege'||!pv.contentDocument||!meta)return;
  eGroups.forEach(([start,end,title],g)=>{
  let box=pv.contentDocument.getElementById('groupAM'+g);if(!box)return;
- let errs=[],cnt=0,full=0;
- for(let a of Object.values(real)){let count=0;for(let i=start;i<=end;i++){
- let vals=a.log[i]?.[el('attempt').selectedIndex];if(!vals||vals.length!==meta[i][1].length)continue;count++;
- vals.forEach((v,j)=>{if(!good(v,meta[i][1][j]))errs.push([label(i,j),a.name,v])})}
- if(count)cnt++;if(count===end-start+1)full++}
- let grouped=new Map();for(let [l,n,v] of errs){let key=people&&!shared?n:l; if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push((people?l:n)+' → '+v)}
- let html='<b>'+esc(title)+'</b> · Проверяли: '+cnt+' · Полностью: '+full+'<br>'+(!cnt?'Пока нет проверенных ответов':!errs.length?'✓ Без ошибок':Array.from(grouped).sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>'<b>'+esc(k)+'</b> · '+v.length+(shared?'':'<br>'+v.map(esc).join('; '))).join('<br>'));
- if(!shared)html+='<br><button type="button" style="margin-top:8px;font:14px system-ui">'+(people?'Ошибки по словам':'Ошибки по ученикам')+'</button>';
- if(box.dataset.summary===html)return;box.dataset.summary=html;box.innerHTML=html;let b=box.querySelector('button');if(b)b.onclick=()=>{people=!people;render()}
+ const counts=wordCountsAM(start,end,el('attempt').selectedIndex);
+ const summary=JSON.stringify(counts);
+ if(box.dataset.summary===summary)return;
+ box.dataset.summary=summary;
+ box.hidden=!counts.length;
+ if(box.hidden){box.replaceChildren();return}
+ box.innerHTML='<div style="font-weight:600;color:#436457;margin-bottom:8px">'+esc(title)+' · Где ошиблись</div>'+
+  '<ul style="display:flex;flex-wrap:wrap;gap:8px 10px;list-style:none;padding:0;margin:0">'+
+  counts.map(([word,n])=>{
+   const unit=({one:'ученик',few:'ученика',many:'учеников'})[pupilCountAM.select(n)];
+   return '<li style="display:flex;align-items:center;gap:12px;max-width:100%;padding:7px 12px;border-radius:9px;background:#edf2eb">'+
+    '<b style="overflow-wrap:anywhere;font-size:17px">'+esc(word)+'</b>'+
+    '<span style="white-space:nowrap;color:#8b2f43;font-weight:650">'+n+' '+unit+'</span></li>';
+  }).join('')+'</ul>';
  })}
 window.addEventListener('hashchange',routeAM);
 

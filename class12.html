@@ -10,7 +10,12 @@ button{border:none;background:#12604d;color:white;border-radius:10px;padding:9px
 @media print{body{background:white;color:black}nav,button,footer,.art,.ball,header .sans{display:none}header,header h2{color:black}section{box-shadow:none;outline:none;border:none;padding:0}.row,.line,article{break-inside:avoid}.phrase{display:inline}}
 </style>
 <header><div style="background:#fff8e6;color:#18453c;padding:14px;border-radius:16px;font:16px/1.6 system-ui">
-<b>На уроке · Ваш номер</b> <input id="nick" placeholder="01" maxlength="2" inputmode="numeric" style="width:60px"> <div id="tip">Введите номер, который вам дал педагог. При проверке первая и последняя попытки передаются учителю. Не вводите личные данные.</div><div role="status" id="sync12" style="position:fixed;bottom:6px;right:10px;z-index:90;background:#103e36;color:ivory;padding:5px 12px;border-radius:10px;font:14px system-ui;max-width:85%"></div></div><div class=sans>Образовательное пространство Алины Мироненко «Однажды на уроке…»</div>
+<b>Перед началом урока</b>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:10px">
+<label>Имя <input id="nick" autocomplete="given-name" maxlength="50" style="width:185px;font:18px system-ui;padding:8px;color:#16473c;background:white;border:1px solid #9daf9f;border-radius:8px"></label>
+<label>Фамилия <input id="surname" autocomplete="family-name" maxlength="50" style="width:210px;font:18px system-ui;padding:8px;color:#16473c;background:white;border:1px solid #9daf9f;border-radius:8px"></label></div>
+<div id="tip">После нажатия «Проверить» преподаватель увидит ваше имя, фамилию и ответы. Результаты доступны 7 дней.</div>
+<div role="status" id="sync12" style="position:fixed;bottom:6px;right:10px;z-index:90;background:#103e36;color:ivory;padding:5px 12px;border-radius:10px;font:14px system-ui;max-width:85%"></div></div><div class=sans>Образовательное пространство Алины Мироненко «Однажды на уроке…»</div>
 <div class=hero><div class=art role=img aria-label="Тётушка ФИПИ"></div><div><div class=light>❄　 ───　 ✦　 ───　 ❄</div><h1>Однажды на уроке…</h1><h2>Задание 12 · Суффиксы причастий</h2><p class=sans>Практикум по русскому языку　 •　 ЕГЭ</p></div><div class=ball></div></div><div class=sans id=contact>Записаться на урок <a href="https://max.ru/u/f9LHodD0cOLYE0UGuC9HJnRMLSHzuujca27Ey2JkmIvN96JzHY_6Iisa5a0" target="_blank" rel=noopener>MAX</a><a href="https://t.me/asmironenko2" target="_blank" rel=noopener>Telegram</a></div></header>
 <main><nav><a href="#warm">№ 9–11</a><a href="#cat">Феликс</a><a href="#style">№ 22</a><a href="#rules">Таблица</a><a href="#logic">Разбор</a><a href="#dict">Диктант</a><a href="#exam">№ 12</a><output></output><button id=full>На весь экран</button></nav>
 <section id=warm><small>01　/　Разминка　 •　 10 минут</small><h2>Повторяем орфографию</h2><p>Р. А. Дощинский · ЕГЭ-2027 · 36 вариантов · Вариант 32</p><aside>Вставьте буквы, затем запишите номера строк подряд, без пробелов. Буквы и ответ проверяются отдельно. После проверки сравните свой выбор с тем, что получилось по вашим буквам.</aside></section>
@@ -26,7 +31,7 @@ button{border:none;background:#12604d;color:white;border-radius:10px;padding:9px
 <section id=dict><small>06　/　Словарный диктант　 •　 5 минут</small><h2>Слушаем и вписываем буквы</h2><p>Работайте в темпе учителя. После проверки объясните одно трудное слово.</p><div id=listen></div></section>
 <section id=exam><small>07　/　Самостоятельная работа　 •　 15 минут</small><h2>Пять заданий в формате ЕГЭ</h2><p>Только причастия. В каждом задании пять строк. Сначала впишите буквы, затем запишите ответ и проверьте себя.</p><div class=hint>Учебная подборка по материалам вариантов Р. А. Дощинского и упражнений О. С. Иссерс, Н. А. Кузьминой. Слова перегруппированы, контексты уточнены.</div></section><div id=f></div>
 <section><small>Итоги занятия</small><h2>Что повторить?</h2><div id=review></div><details><summary>Материалы для разбора</summary>О. С. Иссерс, Н. А. Кузьмина. «Интенсивный курс русского языка», с. 24–28, упражнения 8–12, ключи на с. 117–118. <a href="https://gramota.ru/spravka/vopros/325175" target="_blank">Гласные перед НН: правило и исключения</a></details></section></main>
-<footer><h3 class=light>До встречи в Академии!</h3><p>Материал к уроку подготовила Мироненко Алина Сергеевна</p><div class=sans id=end></div><button class=alt onclick="if(confirm('Очистить все ответы на этом устройстве?')){try{localStorage.removeItem(key)}catch{}location.reload()}">Начать заново</button></footer>
+<footer><h3 class=light>До встречи в Академии!</h3><p>Материал к уроку подготовила Мироненко Алина Сергеевна</p><div class=sans id=end></div><button class=alt onclick="if(confirm('Очистить все ответы на этом устройстве?')){try{sessionStorage.removeItem(key)}catch{}location.reload()}">Начать заново</button></footer>
 <script>
 const exams=[["Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква. Запишите номера ответов.", [["едИномышленники", "запЕвала (в хоре)", "офИцерский"], ["хАотичный", "возрОждение", "возрАзить"], ["пессИмистический", "невнИмательный", "трЕнироваться"], ["смЯгчить (тон)", "разрЯдить (обстановку)", "снарЯжение"], ["плОвец", "трОстник", "умнОжение"]]], ["Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква. Запишите номера ответов.", [["прИмкнуть", "прИслать", "прИговор"], ["отОрвать", "пОзнавательный", "подОбраться"], ["поДбородок", "оТбросить", "преДсказать"], ["беЗзвёздный", "иЗмельчить", "беСпробудный"], ["подЪязычный", "обЪятия", "изЪян"]]], ["Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. Запишите номера ответов.", [["льнЯные (ткани)", "родствЕнные (связи)"], ["отчётлИво", "размашИстый (почерк)"], ["развёртЫвать", "идеализирОвать"], ["застрЕвать", "гелЕвая (ручка)"], ["влюбчИвый", "проветрИвать"]]], ["Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. Запишите номера ответов.", [["колеблЮщийся огонёк", "борЮщийся за победу"], ["клеЯщий обои", "слышАщий музыку"], ["дремлЮщий кот", "стелЮщийся туман"], ["мелЮщий кофе", "дышАщий глубоко"], ["видИмый с берега", "читаЕмый вслух"]]], ["Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. Запишите номера ответов.", [["заклеЕнный пакет", "рассеЯнный ветром"], ["услышАнный шорох", "задержАнный поезд"], ["засеЯнное поле", "настоЯнный на травах"], ["увидЕнный сон", "подслушАнный разговор"], ["надломлЕнный сук", "окрашЕнный забор"]]], ["Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. Запишите номера ответов.", [["выстоЯвший в бою", "залаЯвший пёс"], ["зависЕвший от погоды", "умножИвший числа"], ["заклеИвший конверт", "потратИвший деньги"], ["раскаЯвшийся в поступке", "увидЕвший друга"], ["согнУтый лист", "растаЯвший снег"]]], ["Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. Запишите номера ответов.", [["развешАнные по стенам картины", "замешЕнное тесто"], ["выкачЕнная бочка", "завешЕнное шторой окно"], ["обвешАнная игрушками ёлка", "замешАнный в деле"], ["выкачАнная насосом вода", "взвешЕнный товар"], ["уравнЕнные в правах", "развешАнное бельё"]]], ["Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. Запишите номера ответов.", [["скачУщий конь", "плачУщий малыш"], ["лелеЮщая надежду", "верЯщий в успех"], ["слышИмый издали", "тревожИвшийся за сына"], ["засушЕнный цветок", "посеЯнный весной"], ["обнимаЮщий сына", "полЮщий грядки"]]]], $=s=>document.querySelector(s),all=(s,x=document)=>[...x.querySelectorAll(s)],key='pilot12v1';
 $('#end').innerHTML=$('#contact').innerHTML;
@@ -105,7 +110,7 @@ let done=all('article[data-done]'),bad=all('.bad'),left=blocks.length-done.lengt
 $('output').textContent='Проверено '+done.length+' / '+blocks.length
 $('#review').textContent=(left?'Блоков без проверки: '+left+'. ':'Все блоки проверены. ')+(bad.length?'Вернитесь к ошибкам: ':'Пока ошибок в проверенных полях нет.')
 for(let el of done.filter(el=>el.querySelector('.bad'))){let a=document.createElement('a');a.href='#'+el.id;a.textContent=blocks[+el.id.slice(1)].title+' · '+all('.bad',el).map(x=>fields[x.dataset.i][1]).join(', ');a.style.display='block';$('#review').append(a)}
-try{if(false)localStorage.setItem(key,JSON.stringify({values:controls.map(x=>x.value),done:done.map(e=>+e.id.slice(1))}))}catch{}}
+try{if(false)sessionStorage.setItem(key,JSON.stringify({values:controls.map(x=>x.value),done:done.map(e=>+e.id.slice(1))}))}catch{}}
 controls.forEach((x,i)=>x.addEventListener('input',()=>{
 let el=x.closest('article');if(el.dataset.done){delete el.dataset.done;all('[data-i]',el).forEach(y=>{y.classList.remove('ok','bad');y.removeAttribute('aria-invalid')})}el.querySelector('.res').textContent=''
 progress();if(x.classList.contains('gap')&&x.value.length===1&&controls[i+1]?.closest('article')===el&&controls[i+1].tagName==='INPUT'&&!controls[i+1].value)controls[i+1].focus()}))
@@ -117,22 +122,24 @@ document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElemen
 restoring=false;
 const rnd=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');
 async function api(data){let r=await fetch('https://functions.yandexcloud.net/d4e7hnnq19salfmeiuiq',{method:'POST',body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error();let j=await r.json();if(j.error)throw Object.assign(Error(j.error),{notice:j.error});return j}
-const room=location.hash.slice(1),store='lesson12:'+room,nick=$('#nick'),sync12=$('#sync12'),say=t=>sync12.textContent=t;
+const room=location.hash.slice(1),store='named12:'+room,nick=$('#nick'),sync12=$('#sync12'),say=t=>sync12.textContent=t;
 const validRoom=/^[a-f0-9]{64}$/.test(room);
-let state=JSON.parse(localStorage.getItem(store)||'null')||{token:rnd(),seq:0,n:0,q:[],saved:{}},busy=false;
-function persist(){localStorage.setItem(store,JSON.stringify(state))}
+let state=JSON.parse(sessionStorage.getItem(store)||'null')||{token:rnd(),seq:0,n:0,q:[],saved:{}},busy=false;
+function persist(){sessionStorage.setItem(store,JSON.stringify(state))}
+const names12=[nick,$('#surname')],parts12=()=>names12.map(x=>x.value.trim().replace(/ +/g,' '));
 function ready12(){
  if(!validRoom){say('Откройте ссылку от преподавателя');return false}
- if(!/^[0-9]{1,2}$/.test(nick.value)||+nick.value<1){say('Введите номер от 01 до 99');nick.focus();return false}
+ let bad=parts12().findIndex(x=>!/^\p{L}+(?:[ '’‑-]\p{L}+)*$/u.test(x));
+ if(bad>=0){say(bad?'Введите фамилию':'Введите имя');names12[bad].focus();return false}
  return true}
 function recordAttempt(i,xs){
- state.n=+nick.value;nick.disabled=true;
+ state.n=parts12();names12.forEach(x=>x.disabled=true);
  let ans=xs.map(e=>e.value.trim().slice(0,55));state.saved[i]=ans;state.q.push({i,seq:++state.seq,ans});persist();flush()}
 async function flush(){
  if(busy||!state.q.length||!state.n)return;busy=true;say('Отправляем ответы…');
- try{while(state.q.length){await api({op:'send',key:room,n:state.n,token:state.token,...state.q[0]});state.q.shift();persist()}say('✓ Ответы переданы · № '+state.n)}
- catch(e){say(e.notice||'Нет связи. Повторим автоматически');if(e.notice?.includes('занят')){state.n=0;persist();nick.disabled=false;nick.value='';nick.focus();$('#tip').textContent='Номер занят. Введите другой номер и нажмите «Проверить».'}else if(!e.notice||e.notice.includes('временно'))setTimeout(flush,6500)}
+ try{while(state.q.length){await api({op:'send',key:room,names:state.n,token:state.token,...state.q[0]});state.q.shift();persist()}say('✓ Ответы переданы учителю')}
+ catch(e){say(e.notice||'Нет связи. Повторим автоматически');if(!e.notice||e.notice.includes('временно'))setTimeout(flush,6500)}
  finally{busy=false}}
-if(state.n){nick.value=state.n;nick.disabled=true;restoring=true;for(let [i,a] of Object.entries(state.saved)){all('[data-i]',$('#b'+i)).forEach((x,j)=>{x.value=a[j];if(x.parentElement.hidden)x.parentElement.hidden=false});check(+i)}restoring=false;say('Ученик № '+state.n);flush()}
-else say(validRoom?'Укажите номер в начале листа':'Нужна ссылка на урок от учителя');
+if(state.n){names12.forEach((x,j)=>{x.value=state.n[j];x.disabled=true});restoring=true;for(let [i,a] of Object.entries(state.saved)){all('[data-i]',$('#b'+i)).forEach((x,j)=>{x.value=a[j];if(x.parentElement.hidden)x.parentElement.hidden=false});check(+i)}restoring=false;say('Ответы восстановлены');flush()}
+else say(validRoom?'Введите имя и фамилию':'Нужна ссылка на урок от учителя');
 </script></html>

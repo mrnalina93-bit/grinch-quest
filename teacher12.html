@@ -4,7 +4,7 @@
 </style>
 <header><small>Образовательное пространство Алины Мироненко</small><h1>Однажды на уроке…</h1>Кабинет преподавателя　/　ЕГЭ № 12 · Суффиксы причастий</header>
 <main><div class=wrap><div class=private><button class=on id=start12>Начать урок</button> <select id=history12 aria-label="История занятий"></select></div><button id=screen onclick="show()">Показать группе</button></div>
-<section class=private><h2>Ссылка для учеников</h2>Каждому ученику дайте свой номер от 01 до 99. Попросите нажать «Проверить» после каждого задания. Приём ответов — до 3 часов. Статистика доступна в этом браузере 7 дней.
+<section class=private><h2>Ссылка для учеников</h2>Отправьте группе одну ссылку. Каждый ученик вводит имя и фамилию в начале листа. Попросите нажать «Проверить» после каждого задания. Приём ответов — до 3 часов. Статистика доступна в этом браузере 7 дней.
 <div id=tools12 hidden><p><input readonly style="width:100%;padding:10px" aria-label="Ссылка на урок" id=invite></p><button id=copy12>Скопировать ссылку</button> <button id=close12>Завершить урок</button></div><p id=status role=status></p></section><div id=stats></div>
 <section><div class=wrap><h2 id=title>Что разобрать?</h2><select id=part onchange="render()"></select></div>
 <div class=wrap><div class=private><button id=items onclick="people=false;render()">Ошибки по словам</button><button id=pup onclick="people=true;render()">По ученикам</button></div><div><select id=attempt onchange="render()"><option>Первая попытка</option><option>После исправлений</option></select> <label><input id=only type=checkbox checked onchange="render()"> Только ошибки</label></div></div>
@@ -19,13 +19,13 @@ function render(){
 if(!meta)return;
 let students=Object.entries(live?real:demo),which=+el('part').value,t=el('attempt').selectedIndex,rows=[],pp=[],num=0;
 meta.forEach(([b,fs],i)=>{if(which>=0&&which!==i)return;fs.forEach((field,j)=>rows.push({i,j,field,b,name:label(i,j),bad:[],total:0}))});
-for(let [n,{log}] of students){let errors=[],total=0;for(let row of rows){let a=log[row.i]?.[t];if(!a||a.length!==meta[row.i][1].length)continue;total++;row.total++;let v=a[row.j];if(!good(v,row.field)){row.bad.push('№ '+n+' → '+esc(v));errors.push(esc(row.name)+' → '+esc(v))}}
+for(let [id,{log,name}] of students){let n=name?esc(name):'Ученик № '+esc(id);let errors=[],total=0;for(let row of rows){let a=log[row.i]?.[t];if(!a||a.length!==meta[row.i][1].length)continue;total++;row.total++;let v=a[row.j];if(!good(v,row.field)){row.bad.push(n+' → '+esc(v));errors.push(esc(row.name)+' → '+esc(v))}}
 if(total)num++;
 pp.push([n,total,errors])}
 let cnt=rows.filter(x=>x.bad.length).length;el('stats').innerHTML=[['Сдали хотя бы один блок',students.length],['Ответили в разделе',num],['Полей с ошибками',cnt]].map(([k,v])=>'<div class=card><b>'+v+'</b>'+k+'</div>').join('');
 el('pup').className=people?'on':'';el('items').className=people?'':'on';el('title').textContent=people?'Прогресс учеников':'Что разобрать?';el('help').textContent=(live?'Моя группа':'Демонстрационные данные')+' · '+(people?'Выполнено полей из '+rows.length:'Процент среди ответивших. Пропуски не считаются ошибками.')+(shared?'':' Нажмите на строку для подробностей.');
 let detail=(name,body)=>shared?name:'<details><summary>'+name+'</summary><div>'+body+'</div></details>',ratio=(k,n)=>n?Math.round(k/n*100)+'%':'—',only=el('only').checked;
-let body=people?pp.filter(x=>!only||x[2].length).map(([n,k,e])=>'<tr><td>'+detail('Ученик № '+n,e.join('<br>')||'Ошибок нет')+'</td><td>'+k+' / '+rows.length+'</td><td>'+ratio(k-e.length,k)+'</td></tr>').join(''):rows.filter(x=>x.total&&(!only||x.bad.length)).sort((a,b)=>b.bad.length-a.bad.length||b.bad.length/b.total-a.bad.length/a.total).map(x=>'<tr><td>'+detail(esc(x.name),'Верно: '+esc(x.field[0])+'<br>'+x.bad.join('<br>'))+'<em>'+esc(x.b)+'</em></td><td>'+x.bad.length+' из '+x.total+'</td><td>'+ratio(x.bad.length,x.total)+'<i style="width:'+ratio(x.bad.length,x.total)+'"></i></td></tr>').join('');
+let body=people?pp.filter(x=>!only||x[2].length).map(([n,k,e])=>'<tr><td>'+detail(n,e.join('<br>')||'Ошибок нет')+'</td><td>'+k+' / '+rows.length+'</td><td>'+ratio(k-e.length,k)+'</td></tr>').join(''):rows.filter(x=>x.total&&(!only||x.bad.length)).sort((a,b)=>b.bad.length-a.bad.length||b.bad.length/b.total-a.bad.length/a.total).map(x=>'<tr><td>'+detail(esc(x.name),'Верно: '+esc(x.field[0]))+(!shared&&x.bad.length?'<div class=private style="color:#8f3347;overflow-wrap:anywhere">'+x.bad.join('<br>')+'</div>':'')+'<em>'+esc(x.b)+'</em></td><td>'+x.bad.length+' из '+x.total+'</td><td>'+ratio(x.bad.length,x.total)+'<i style="width:'+ratio(x.bad.length,x.total)+'"></i></td></tr>').join('');
 el('board').innerHTML=body?'<table><tr>'+(people?'<th>Ученик</th><th>Выполнено</th><th>Верно</th>':'<th>Слово или поле</th><th>Ошиблись</th><th>Доля</th>')+'</tr>'+body+'</table>':num?'Ошибок нет. Снимите фильтр, чтобы увидеть все ответы.':'Пока нет проверенных ответов в этом разделе.'}
 window.onmessage=e=>{if(e.source!==frame.contentWindow)return;
 if(e.data.meta){
@@ -42,7 +42,7 @@ choices();
 async function select12(){
  let id=++epoch;clearTimeout(timer12);lesson12=list12[+history12.value];real={};render();el('tools12').hidden=true;
  if(!lesson12)return notice('Начните урок, чтобы получить отдельную ссылку для группы.');
- el('invite').value=new URL('class12.html',location.href).href+'#'+lesson12.room;
+ el('invite').value=new URL('class12.html?v=2',location.href).href+'#'+lesson12.room;
  notice('Загружаем ответы…');
  async function poll(){
  if(epoch!==id)return;

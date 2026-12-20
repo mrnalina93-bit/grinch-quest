@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Башня ста баллов</title>
+<style>
+:root{color-scheme:dark;--ink:#fff5da;--gold:#ffda8b;--panel:#211c35;--line:#776385}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#35274d,#100e1d 75%);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;min-height:100vh}
+main{width:min(920px,100%);margin:auto;padding:16px}
+h1,h2{font-family:Georgia,serif;line-height:1.12;margin:0 0 .45em}
+h1{font-size:clamp(2rem,7vw,4rem);color:var(--gold)}
+h2{font-size:clamp(1.4rem,4vw,2rem)}
+p{margin:.65em 0}
+button,input{font:inherit}
+button{min-height:46px;padding:.55rem .85rem;border:1px solid var(--line);border-radius:11px;color:var(--ink);background:#342845;cursor:pointer}
+button:disabled{opacity:.52;cursor:default}
+button:not(:disabled):hover,.prop.active{border-color:var(--gold);box-shadow:0 0 16px #ffcd7066}
+:focus-visible{outline:3px solid #fff0a8;outline-offset:3px}
+.primary{color:#241529;background:#ffd88c;border-color:#ffd88c;font-weight:750}
+[hidden]{display:none!important}
+#start,#end{text-align:center;padding:clamp(24px,7vw,64px) 12px}
+#start p{max-width:620px;margin:.8rem auto}
+.crest{font-size:5rem;line-height:1.2;filter:drop-shadow(0 0 18px #ffa06b88)}
+.bar,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar{margin-bottom:10px;justify-content:space-between}
+#clock{font-size:1.35rem;font-variant-numeric:tabular-nums;color:var(--gold)}
+#clock.urgent{color:#ffadb5}
+.scene{position:relative;isolation:isolate;overflow:hidden;height:clamp(310px,55vw,480px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(165deg,#3b2b4e,#151524)}
+.scene svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.dragon{position:absolute;top:7%;right:8%;font-size:clamp(48px,12vw,115px);filter:drop-shadow(0 0 20px #ec895c88);pointer-events:none}
+.prop{position:absolute;transform:translateX(-50%);left:var(--x);top:var(--y);display:grid;place-items:center;line-height:1.15;background:#1a1428e8;min-width:76px;padding:5px 8px;font-size:.83rem}
+.prop span{font-size:clamp(1.6rem,6vw,3rem)}
+.prop.done{color:#c6efd4}
+#status{min-height:3em;margin:8px 0}
+.inventory{padding:10px 12px;background:#1c182a;border:1px solid var(--line);border-radius:12px}
+code{font:700 1rem ui-monospace,monospace;color:var(--gold);white-space:nowrap}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(540px,calc(100% - 24px));max-height:85dvh;padding:clamp(14px,4vw,24px)}
+dialog::backdrop{background:#0b081acc}
+#words{padding-left:1.7rem;font-size:1.12rem}
+#words li{margin:.3em 0}
+label{display:block;margin-bottom:4px}
+input{display:block;width:100%;padding:9px 12px;margin:0 0 12px;color:var(--ink);background:#141124;border:1px solid var(--line);border-radius:9px}
+.feedback{color:#ffd2ae}
+#clue{color:#bde7ff}
+#doorway{transform-box:fill-box;transform-origin:left}
+.escaping #doorway{animation:open 1.15s ease forwards}
+.escaping .dragon{animation:fly 1.15s ease-in forwards}
+@keyframes open{to{transform:scaleX(.12);opacity:.28}}
+@keyframes fly{to{transform:translate(65vw,-25vh) rotate(-18deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.escaping #doorway{animation:none;opacity:.25}.escaping .dragon{animation:none;opacity:0}}
+</style>
+</head>
+<body>
+<main>
+<section id="start">
+<div class="crest" aria-hidden="true">🐉</div>
+<h1>Башня ста баллов</h1>
+<p>Дракон запер наши 100 баллов в сказочной башне и спрятал ключи среди вещей. Чтобы открыть дверь, найди пять замков и разгадай загадки об окончаниях глаголов и суффиксах причастий.</p>
+<p>15 минут · 5 замков · 10 заданий ЕГЭ № 12 · 3 подсказки</p>
+<p>Начни со шкафа. Записывай пропущенные буквы по порядку и ищи коды в инвентаре.</p>
+<button class="primary" id="startBtn">Войти в башню</button>
+</section>
+<section id="game" aria-label="Башня" hidden>
+<header class="bar">
+<strong id="clock" role="timer" aria-label="Оставшееся время">15:00</strong>
+<span id="progress"></span>
+<button id="sound" type="button">Выключить звук</button>
+</header>
+<div class="scene" id="scene">
+<svg viewBox="0 0 900 440" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<pattern id="brick" width="100" height="48" patternUnits="userSpaceOnUse">
+<path d="M0 0H100M0 24H100M25 0V24M75 24V48" fill="none" stroke="#8d729f" opacity=".23"/>
+</pattern>
+<radialGradient id="light"><stop stop-color="#ffe2a3"/><stop offset="1" stop-color="#c78045"/></radialGradient>
+</defs>
+<path d="M0 0H900V345L0 380Z" fill="url(#brick)"/>
+<path d="M0 380L900 345V440H0Z" fill="#20172b"/>
+<path d="M0 412L900 381M160 440L362 364M660 440L584 358" fill="none" stroke="#544263"/>
+<path d="M324 186V90Q370 4 416 90V186Z" fill="#181e38" stroke="#a18aa6" stroke-width="5"/>
+<circle cx="373" cy="93" r="20" fill="#ffdeb4"/>
+<path d="M369 51V188M324 129H415" stroke="#786e90" stroke-width="4"/>
+<path d="M674 349V215Q724 144 774 215V349Z" fill="url(#light)" stroke="#977f9a" stroke-width="9"/>
+<path id="doorway" d="M674 349V215Q724 144 774 215V349Z" fill="#513047" stroke="#bea17c" stroke-width="4"/>
+<path d="M27 92Q8 74 28 51Q24 70 40 77Q43 89 27 92Z" fill="#ffbc70"/>
+<path d="M859 208Q839 190 858 169Q855 187 872 193Q873 207 859 208Z" fill="#ffbc70"/>
+</svg>
+<div class="dragon" aria-hidden="true">🐉</div>
+<button class="prop" style="--x:15%;--y:26%" data-room="0"><span aria-hidden="true">🗄️</span>Шкаф</button>
+<button class="prop" style="--x:46%;--y:26%" data-room="1"><span aria-hidden="true">🖼️</span>Картина</button>
+<button class="prop" style="--x:16%;--y:68%" data-room="2"><span aria-hidden="true">🔐</span>Сейф</button>
+<button class="prop" style="--x:49%;--y:57%" data-room="3"><span aria-hidden="true">📚</span>Книги</button>
+<button class="prop" style="--x:78%;--y:73%" data-room="4"><span aria-hidden="true">🗝️</span>Ящик стола</button>
+</div>
+<p id="status" role="status"></p>
+<div class="inventory"><strong>Инвентарь</strong> <span id="bag">· пусто</span></div>
+</section>
+<section id="end" hidden>
+<div class="crest" id="endIcon" aria-hidden="true"></div>
+<h1 id="endTitle" tabindex="-1"></h1>
+<p id="result"></p>
+<p id="details"></p>
+<button class="primary" id="again">Играть снова</button>
+</section>
+</main>
+<dialog id="puzzle" aria-labelledby="puzzleTitle">
+<h2 id="puzzleTitle"></h2>
+<p id="story"></p>
+<details id="inventoryNote"><summary>Заглянуть в инвентарь</summary><code id="roomCode"></code></details>
+<ol id="words"></ol>
+<form id="answerForm" novalidate>
+<label id="label" for="answer"></label>
+<input id="answer" type="text" autocomplete="off" spellcheck="false" maxlength="24">
+<div class="actions">
+<button class="primary" type="submit">Проверить</button>
+<button id="hint" type="button"></button>
+<button id="close" type="button">К комнате</button>
+</div>
+</form>
+<p class="feedback" id="feedback" role="status"></p>
+<p id="clue" role="status"></p>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+const locations = ['Он хранит свитки за дверцами.','У неё рама, но нет зеркала.',
+  'У него прочная дверца для сокровищ.','У них корешки и страницы.',
+  'Его можно выдвинуть из письменного стола.'];
+const rooms = [
+  ['Шкаф','В шкафу спрятана картина с потайной рамой. Две надписи на дверце подскажут её код.'],
+  ['Картина','На раме вырезана надпись. Впиши код из инвентаря, чтобы заглянуть за полотно.'],
+  ['Сейф','За картиной обнаружился код от сейфа. Введи его на панели.'],
+  ['Книги','В сейфе лежала закладка. Её код укажет на нужную книгу.'],
+  ['Ящик стола','Между страницами нашёлся шифр для ящика. Внутри лежит ключ от двери.']
+];
+// Пропуски, ответ, объяснение, подсказка.
+const tasks = [
+  [['(они) бор…тся','(они) кле…т','(они) стел…т'],'ЮЯЮ','«Бороться» и «стелить» относятся к I спряжению, «клеить» — ко II. В 3-м лице множественного числа пишем «борются», «клеят», «стелют».','Проверь спряжение: «стелить» — исключение.'],
+  [['увид…шь','замет…вший','посе…вший'],'ИИЯ','«Увидеть» — глагол II спряжения, поэтому «увидишь». Перед -вш- сохраняется гласная инфинитива: «заметить» → «заметивший», «посеять» → «посеявший».','Для форм на -вш- восстанови инфинитивы.'],
+  [['слыш…мый','колебл…мый','движ…мый'],'ИЕИ','«Слышать» относится ко II спряжению, поэтому «слышимый»; «колебать» — к I, поэтому «колеблемый». Написание «движимый» запомни как исключение.','У страдательных причастий настоящего времени выбор суффикса обычно зависит от спряжения.'],
+  [['размеш…нный в чае сахар','замеч…нный у башни дракон','выкач…нная из цистерны вода'],'АЕА','«Размешанный» (от «размешать») и «выкачанная» (от «выкачать») сохраняют А перед -нн-. От «заметить» образуется «замеченный» с суффиксом -енн-.','Обрати внимание на значение исходных глаголов.'],
+  [['ка…щийся','стро…щийся','бре…щий'],'ЮЯЮ','«Каяться» и «брить» относятся к I спряжению, поэтому «кающийся» и «бреющий». «Строить» относится ко II спряжению: «строящийся».','Поставь глаголы в 3-е лицо множественного числа.'],
+  [['выгор…шь','вымо…шь','удерж…шь'],'ИЕИ','«Выгоришь» проверяем формой «горишь», «вымоешь» — глаголом «мыть» (I спряжение). «Удержать», как и «держать», относится ко II спряжению: «удержишь».','Убери приставку «вы-» там, где она перетянула ударение.'],
+  [['леле…вший','завис…вший','выслуш…вший'],'ЯЕА','Перед -вш- сохраняется гласная инфинитива. «Лелеять» → «лелеявший», «зависеть» → «зависевший», «выслушать» → «выслушавший».','Восстанови глаголы, от которых образованы причастия.'],
+  [['расстрел…нный','засе…нное поле','подстрел…нная птица'],'ЯЯЕ','В причастиях от «расстрелять» и «засеять» сохраняется Я: «расстрелянный», «засеянное». От «подстрелить» образуется «подстреленный» с суффиксом -енн-.','Найди два исходных глагола на -ять и один на -ить.'],
+  [['(ты) хоч…шь','(вы) хот…те','(он) хоч…т'],'ЕИЕ','«Хотеть» — разноспрягаемый глагол. В единственном числе употребляем «хочешь», «хочет», во множественном — «хотите».','Вспомни, как «хотеть» звучит в единственном и множественном числе.'],
+  [['(они) дыш…т','(они) гон…т','(они) се…т'],'АЯЮ','«Дышать» и «гнать» — исключения II спряжения: «дышат», «гонят». «Сеять» относится к I спряжению: «сеют».','Два глагола в этом ряду — исключения II спряжения.']
+];
+const limit = 900;
+const puzzle = $('puzzle');
+const props = [...document.querySelectorAll('.prop')];
+let order = [], stage, solved, errors, first, missed, hints, codes, phase;
+let started, interval, mode, shownHint, muted = false, audio;
+const time = seconds => [Math.floor(seconds / 60),seconds % 60]
+  .map(part => String(part).padStart(2,'0')).join(':');
+
+function play(notes) {
+  if (muted || !audio) return;
+  const start = audio.currentTime;
+  notes.forEach((hz,index) => {
+    const tone = audio.createOscillator(), volume = audio.createGain();
+    const at = start + index * .12;
+    tone.type = 'triangle';
+    tone.frequency.value = hz;
+    volume.gain.setValueAtTime(.09,at);
+    volume.gain.exponentialRampToValueAtTime(.001,at + .22);
+    tone.connect(volume).connect(audio.destination);
+    tone.start(at);
+    tone.stop(at + .22);
+  });
+}
+function unlockAudio() {
+  if (!muted && window.AudioContext) {
+    audio ??= new AudioContext();
+    audio.resume().catch(() => {});
+  }
+}
+function begin() {
+  unlockAudio();
+  const previous = order;
+  order = [...tasks];
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i],order[j]] = [order[j],order[i]];
+  }
+  if (order.every((task,i) => task === previous[i])) order.push(order.shift());
+  stage = solved = errors = first = 0;
+  mode = null;
+  hints = 3;
+  codes = [];
+  phase = 'play';
+  started = Date.now();
+  $('start').hidden = $('end').hidden = true;
+  $('game').hidden = false;
+  $('scene').classList.remove('escaping');
+  updateRoom();
+  tick();
+  clearInterval(interval);
+  interval = setInterval(tick,200);
+  props[0].focus();
+}
+function updateRoom() {
+  $('progress').textContent = 'Замки: ' + stage + ' / ' + rooms.length;
+  props.forEach((button,i) => {
+    button.classList.toggle('active',i === stage);
+    button.classList.toggle('done',i < stage);
+    button.disabled = phase !== 'play';
+  });
+  const items = codes.map((code,i) => rooms[i+1][0] + ' — ' + code);
+  if (stage === rooms.length) items.push('ключ от двери');
+  $('bag').textContent = '· ' + (items.join(' · ') || 'пусто');
+  $('status').textContent = stage < rooms.length
+    ? locations[stage]
+    : 'Ключ поворачивается. Дверь открывается!';
+}
+function tick() {
+  if (phase !== 'play') return false;
+  const left = Math.max(0,limit - Math.floor((Date.now() - started) / 1000));
+  $('clock').textContent = time(left);
+  $('clock').classList.toggle('urgent',left <= 60);
+  if (left === 0) finish(false,limit);
+  return left > 0;
+}
+function render() {
+  shownHint = false;
+  $('puzzleTitle').textContent = rooms[stage][0];
+  $('story').textContent = mode === 'code' ? rooms[stage][1]
+    : 'Загадка ' + (solved % 2 + 1) + ' из 2. Введи пропущенные буквы по порядку.';
+  $('inventoryNote').hidden = mode !== 'code';
+  $('inventoryNote').open = false;
+  $('roomCode').textContent = mode === 'code' ? codes[stage-1] : '';
+  $('words').replaceChildren();
+  $('words').hidden = mode === 'code';
+  if (mode === 'task') {
+    for (const word of order[solved][0]) {
+      const row = document.createElement('li');
+      row.textContent = word;
+      $('words').append(row);
+    }
+  }
+  $('label').textContent = mode === 'code' ? 'Код из инвентаря' : 'Последовательность букв';
+  $('answer').value = $('feedback').textContent = $('clue').textContent = '';
+  updateHint();
+}
+function updateHint() {
+  $('hint').textContent = 'Подсказка (' + hints + ')';
+  $('hint').disabled = mode === 'code' || hints === 0 || shownHint;
+}
+function openRoom(i) {
+  if (!tick()) return;
+  if (i !== stage) {
+    $('status').textContent = i < stage ? 'Этот замок уже открыт.' :
+      'Предмет заперт. Следующая находка — «' + rooms[stage][0] + '».';
+    return;
+  }
+  if (!mode) {
+    mode = stage ? 'code' : 'task';
+    missed = false;
+    render();
+  }
+  puzzle.showModal();
+  $('answer').focus();
+}
+function finish(won,seconds) {
+  clearInterval(interval);
+  phase = 'end';
+  mode = null;
+  if (puzzle.open) puzzle.close();
+  $('game').hidden = true;
+  $('end').hidden = false;
+  $('endIcon').textContent = won ? '🏆' : '⌛';
+  $('endTitle').textContent = won ? '100 баллов на свободе!' : 'Время вышло';
+  $('result').textContent = 'Верные ответы: ' + solved + ' из ' + tasks.length +
+    ' · С первой попытки: ' + first;
+  $('details').textContent = 'Время: ' + time(seconds) + ' · Ошибки: ' + errors;
+  $('endTitle').focus();
+}
+$('answerForm').addEventListener('submit',event => {
+  event.preventDefault();
+  if (!tick()) return;
+  const answer = $('answer').value.toUpperCase().replace(/[\s,;\-]+/g,'');
+  const expected = mode === 'code' ? codes[stage-1] : order[solved][1];
+  if (!answer) {
+    $('feedback').textContent = 'Введи буквы.';
+    $('answer').focus();
+    return;
+  }
+  if (answer !== expected) {
+    errors++;
+    if (mode === 'task') missed = true;
+    play([220,156]);
+    $('feedback').textContent = mode === 'task'
+      ? 'Ответ: ' + expected.split('').join(' ') + '. ' + order[solved][2]
+      : 'Неверный код. Для замка «' + rooms[stage][0] + '» в инвентаре записано ' + expected + '.';
+    $('answer').focus();
+    $('answer').select();
+    return;
+  }
+  play([523,660]);
+  if (mode === 'code') {
+    mode = 'task';
+    render();
+  } else {
+    solved++;
+    if (!missed) first++;
+    missed = false;
+    if (solved % 2) {
+      render();
+      $('feedback').textContent = 'Верно! Осталась вторая загадка.';
+    } else {
+      stage++;
+      mode = null;
+      puzzle.close();
+      if (stage === rooms.length) {
+        const elapsed = Math.floor((Date.now() - started) / 1000);
+        phase = 'escape';
+        clearInterval(interval);
+        updateRoom();
+        $('scene').classList.add('escaping');
+        play([523,659,784,1047]);
+        setTimeout(() => finish(true,elapsed),1200);
+      } else {
+        codes.push(expected);
+        updateRoom();
+        $('status').textContent = 'Замок открыт. Код для предмета «' + rooms[stage][0] +
+          '» появился в инвентаре.';
+        props[stage].focus();
+      }
+      return;
+    }
+  }
+  $('answer').focus();
+});
+$('hint').onclick = () => {
+  if (!tick() || mode !== 'task' || shownHint || !hints) return;
+  hints--;
+  shownHint = true;
+  $('clue').textContent = order[solved][3];
+  updateHint();
+};
+$('sound').onclick = () => {
+  muted = !muted;
+  $('sound').textContent = muted ? 'Включить звук' : 'Выключить звук';
+  unlockAudio();
+};
+$('close').onclick = () => puzzle.close();
+$('startBtn').onclick = $('again').onclick = begin;
+props.forEach((button,i) => button.onclick = () => openRoom(i));
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ЕГЭ — Не угадай букву. Объясни её.</title>
+<style>
+:root{color-scheme:light;--paper:#f2f4ee;--ink:#172d24;--dim:#526760;--accent:#15543d;--line:#cdd9ce}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#153e32;color:#fff;padding:clamp(23px,6vw,48px) max(18px,calc((100vw - 900px)/2));border-bottom:5px solid #c1d58e}
+header p{margin:0;color:#e1ebce}h1{font:700 clamp(32px,7vw,58px)/1.02 Georgia,serif;margin:12px 0 16px;letter-spacing:-.035em}
+.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.12em}main{margin:22px auto 32px;width:min(900px,calc(100% - 28px))}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}button{font:inherit;cursor:pointer;font-weight:700;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;color:var(--accent);background:#fff}
+button[aria-pressed=true],.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+article{background:#fff;padding:clamp(14px,4vw,32px);border:1px solid var(--line);border-radius:15px}h2{font:700 clamp(24px,5vw,33px)/1.13 Georgia,serif;margin:0 0 9px}.sub{margin:0 0 16px;color:var(--dim)}
+ol{padding-left:1.4rem}li{margin-bottom:8px}li label{display:inline-flex;flex-wrap:wrap;gap:2px;align-items:center;font-weight:650;max-width:100%}
+input{font:inherit;border:1.5px solid #9db5a4;border-radius:7px;height:42px;color:#142b21;width:2.65em;text-align:center;background:#fbfcf8;min-width:0;padding:2px 4px}
+input:focus,button:focus-visible{outline:3px solid #937020;outline-offset:2px}.code{width:7.7em;margin:3px 7px}.good{border-color:#37834e;background:#e5f3e5}.bad{border-color:#aa3f35;background:#fff0ec}
+.feedback{display:block;font-weight:400;font-size:.91rem;margin:2px 0 8px;color:#3d594c}.actions{display:flex;flex-wrap:wrap;gap:8px}.score{font-weight:750;margin:14px 0 0;min-height:1.5em}
+section+section{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}h3{font-size:1.05rem;margin:0 0 6px}footer{font-size:.87rem;color:#526760;width:min(900px,calc(100% - 28px));margin:0 auto 28px}
+.trial-section{margin:14px 0;scroll-margin-top:10px}.trial-section+.trial-section{padding:0;border:none}#enrolAM input{text-align:left;height:auto} #enrolAM p{margin:12px 0}main{overflow-wrap:anywhere}
+</style><body>
+<header><p class="eyebrow">ЕГЭ ПО РУССКОМУ  /  ПРАКТИКУМ</p><h1>Не угадай букву.<br>Объясни её.</h1><p>Вставь буквы, проверь себя, а в конце реши задания в формате ЕГЭ.</p></header>
+<main>
+<nav aria-label="Разделы тренажёра"></nav>
+<div id="panel"></div>
+</main>
+<footer>Образовательное пространство Алины Мироненко «Однажды на уроке…»</footer>
+<script type="application/json" id="data">{"groups": [["9", "Гласные в корне", "Сначала выясни, что за корень: проверяемый, непроверяемый или с чередованием.", [["пос_дели (волосы)", "е", "Поседели: проверяем словом «сед». Речь о седых волосах."], ["пос_дели (на скамейке)", "и", "Посидели: проверяем словом «сидя». Контекст меняет проверочное слово."], ["соб_рать", "и", "Собирать: в корне -бер-/-бир- пишем И, если сразу после корня есть суффикс -а-."], ["к_снулся", "о", "Коснулся: в корне -кас-/-кос- пишем О, если после корня нет суффикса -а-."], ["нак_лить (металл)", "а", "Накалить: проверяем словом «накал»."], ["р_сток", "о", "Росток: исключение из правила о корне -раст-/-ращ-/-рос-."], ["акв_рельный", "а", "Акварельный: безударная А сохраняется в слове «акварель». Написание запоминаем."]]], ["10", "Приставки и разделительные знаки", "Учись видеть, где заканчивается приставка и с какой буквы начинается корень.", [["без_мянный", "ы", "Безымянный: после русской приставки без- на согласную начальная И корня меняется на Ы."], ["сверх_скусный", "и", "Сверхискусный: после сверх- начальную И сохраняем."], ["с_ёжившийся", "ъ", "Съёжившийся: после приставки с- на согласную перед Ё нужен Ъ."], ["в_юга", "ь", "Вьюга: разделительный Ь перед Ю внутри корня, приставки перед пропуском нет."], ["бе_связная (речь)", "с", "Бессвязная: перед глухой С пишем приставку бес-. Вторая С уже относится к корню."], ["пр_стройка", "и", "Пристройка: строение присоединили к уже существующему зданию. Пишем при-."], ["пр_бывать (в городе)", "е", "Пребывать — находиться где-то. Это значение отличает пре- от при- в слове «прибывать»."], ["пр_бывать (на вокзал)", "и", "Прибывать — приезжать, приближаться к месту назначения."], ["пр_зидент", "е", "Президент: словарное слово. Не подгоняем его под значения русских пре- и при-."]]], ["11", "Суффиксы глаголов и не только", "Сначала подбери форму или производящее слово. Не опирайся только на то, как слышится.", [["танц_вать", "е", "Танцевать: танцую. Если в форме «я» есть -ую/-юю, в инфинитиве пишем -ова-/-ева-."], ["ноч_вавший", "е", "Ночевавший: ночевать → ночую. Сохраняем Е суффикса -ева- перед -вш-."], ["откач_вать (воду)", "и", "Откачивать → откачиваю: суффикс -ива- сохраняется в форме «я»."], ["зап_вать песню", "е", "Запевать: запеть. Перед ударным -ва- сохраняем гласную исходного глагола."], ["зап_вать лекарство", "и", "Запивать: запить. Перед ударным -ва- сохраняем И из «запить»."], ["продл_вая подписку", "е", "Продлевая → продлевать. Это слово-исключение: Е нужно запомнить."], ["обезбол_ть рану", "и", "Обезболить: сделать рану менее болезненной. В переходном глаголе здесь -и-."], ["посуров_ть от пережитого", "е", "Посуроветь: стать суровым. В непереходном глаголе со значением изменения состояния пишем -е-."], ["нож_вка", "о", "Ножовка: существительное от «нож», после Ж под ударением пишем О в суффиксе -овк-."], ["ноч_вка", "ё", "Ночёвка: от глагола «ночевать», поэтому после Ч пишем Ё в суффиксе -ёвк-."], ["сестриц_н платок", "ы", "Сестрицын: после Ц пишем Ы в суффиксе притяжательного прилагательного -ын-."], ["организац_я", "и", "Организация: существительное на -ция, после Ц пишем И."]]]], "exam": [["9", "Во всех словах ряда пропущена одна и та же буква", [["прим_рять (друзей), изм_рение, зам_рать", "иеи", "примирять (мир), измерение (мера), замирать (-мер-/-мир- перед -а-)"], ["выр_щенный, предл_гать, заг_релый", "аао", "выращенный (-ращ-), предлагать (-лаг-), загорелый (без ударения -гор-)"], ["укр_щать (зверя), пром_кнуть (под дождём), задр_жать", "ооо", "укрощать (кроткий), промокнуть (стать мокрым), задрожать (дрожь)"], ["в_негрет, зап_рать, посв_тить (фонариком)", "иие", "винегрет (словарное), запирать (перед -а-), посветить (свет)"], ["заст_лить (кровать), соб_рётся, прим_рение (друзей)", "ееи", "застелить (нет -а-), соберётся (нет -а-), примирение (мир)"]]], ["10", "Во всех словах ряда пропущена одна и та же буква", [["пр_града, пр_мудрый, пр_вратить (в шутку)", "еее", "преграда, премудрый (= очень мудрый), превратить (= переделать)"], ["ра_будить, бе_ценный, и_печь (пирог)", "зсс", "разбудить (перед звонкой Б), бесценный (перед глухой Ц), испечь (перед глухой П)"], ["об_явление, с_ёмка, меж_языковой", "ъъъ", "объявление, съёмка, межъязыковой: после приставки на согласную перед Я/Ё пишем Ъ"], ["пред_стория, сверх_нтересный, меж_нститутский", "ыии", "предыстория (И → Ы), сверхинтересный, межинститутский (после сверх- и меж- И сохраняется)"], ["пр_вокзальный, пр_крыть (дверь), пр_рвать (разговор)", "иие", "привокзальный (близость), прикрыть (слегка), прервать (значение, близкое к пере-)"]]], ["11", "В обоих словах ряда пропущена одна и та же буква", [["бесед_вать, проб_вать", "оо", "беседовать → беседую; пробовать → пробую"], ["зап_вать (песню), зап_вать (лекарство)", "еи", "запеть → запевать; запить → запивать"], ["откач_вать, зал_вать", "ии", "откачиваю → откачивать; залить → заливать"], ["грош_вый, стаж_р", "оё", "грошовый: ударный -ов-; стажёр: суффикс -ёр-"], ["сестриц_н, цариц_н", "ыы", "сестрицын, царицын: притяжательный суффикс -ын-"]]]], "extra": [["8", "Найди грамматическую ошибку. Сопоставь А–Б с номерами.", ["А. Нарушение связи между подлежащим и сказуемым.", "Б. Ошибка в построении предложения с деепричастным оборотом.", "1. Все, кто остался после урока, записал домашнее задание.", "2. Рассматривая рукопись, у ученика возник вопрос.", "3. Закончив работу, ученики проверили ответы."], "12", "А–1: все записали. Б–2: рукопись рассматривал ученик, а не вопрос. Исправление: «Рассматривая рукопись, ученик задал вопрос»."], ["22", "Установи соответствие между примерами и средствами выразительности.", ["А. «Снова свет в окне. Снова слышны шаги».", "Б. «Снег блестел, словно рассыпанное стекло».", "В. «Он попросил, потребовал, приказал».", "1. Сравнение. 2. Градация. 3. Анафора. 4. Эпифора."], "312", "А–3: повтор в начале предложений. Б–1: один предмет сравнивается с другим. В–2: действия расположены по нарастанию силы."]], "errors": [["№ 9 · строка 4", [["те_ретический", "о", "Теоретический: проверь словом «теория»."], ["(деревенский) ст_рожил", "а", "Старожил: старый житель, а не тот, кто сторожит."], ["сотв_рить", "о", "Сотворить: в корне -твар-/-твор- без ударения пишем О."]]], ["№ 9 · строка 5", [["(медоносные) пч_лы", "ё", "Пчёлы → пчела. Под ударением пишем Ё, если в родственном слове есть Е."], ["ж_сткий", "ё", "Жёсткий → жестковатый. Под ударением пишем Ё."], ["подж_г (листву)", "ё", "Поджёг листву — это глагол. Сравни: совершил поджог — существительное."]]], ["№ 10 · строка 4", [["об_ятия", "ъ", "Объятия: пишем разделительный Ъ."], ["в_едливый (сторож)", "ъ", "Въедливый: после приставки на согласную перед Е пишем Ъ."], ["п_едестал", "ь", "Пьедестал: внутри слова перед Е пишем разделительный Ь."]]], ["№ 10 · строка 5", [["по_свеченный", "д", "Подсвеченный: приставка под-."], ["о_данный", "т", "Отданный: приставка от-."], ["на_пись", "д", "Надпись: приставка над-."]]], ["№ 11 · строка 2", [["остр_нький", "е", "Остренький: суффикс -еньк-."], ["солом_нка", "и", "Соломинка: от слова «соломина», пишем -инк-."]]], ["№ 11 · строка 4", [["перц_вый (пластырь)", "о", "Перцовый: ударный суффикс -ов- после Ц."], ["(выйти) засветл_", "о", "Засветло: в наречии от «светлый» с приставкой за- пишем -о."]]]]}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.querySelector("#data").textContent);
+const nav=document.querySelector("nav"), panel=document.querySelector("#panel");
+const modes=[["errors","Ошибки пробника"],["9","№ 9 · корни"],["10","№ 10 · приставки"],["11","№ 11 · суффиксы"],["exam","Финиш ЕГЭ"],["extra","Резерв: № 8 и 22"]];
+
+function e(tag,text,parent,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;if(parent)parent.append(n);return n}
+function build(id,idx){
+ const block=e("section",undefined,panel,"trial-section");block.id="b"+idx;
+ const h={values:{},tested:false};const form=e("form",undefined,e("article",undefined,block));form.noValidate=true;const checks=[];
+ function inp(k,lab,kind,parent){
+  const n=e("input",undefined,parent,kind==="digit"?"code":"");n.setAttribute("aria-label",lab);n.autocomplete="off";n.spellcheck=false;n.setAttribute("autocorrect","off");n.setAttribute("autocapitalize","off");
+  if(kind==="digit")n.inputMode="numeric";else n.maxLength=1;
+  n.value=h.values[k]||"";n.addEventListener("input",()=>{n.value=kind==="digit"?n.value.replace(/[^\d,\s]/g,"").slice(0,16):n.value.replace(/[^а-яё]/giu,"").slice(-1);h.values[k]=n.value;n.classList.remove("bad","good");n.removeAttribute("aria-invalid");if(h.tested){for(const x of checks)x.out.textContent="";score.textContent="Ответ изменён. Нажми «Проверить» ещё раз."}});return n;
+ }
+ if(id==="errors"){
+  e("h2","Шесть строк из пробника № 3",form);
+  e("p","Вставь буквы. До проверки реши, в каких строках все пропуски одинаковые.",form,"sub");
+  data.errors.forEach(([title,words],j)=>{
+   const section=e("section",undefined,form);e("h3",title,section);
+   const ol=e("ul",undefined,section);
+   words.forEach(([prompt,key,why],i)=>{
+    const li=e("li",undefined,ol), label=e("label",undefined,li);
+    const [l,r]=prompt.split("_");e("span",l,label);
+    const n=inp(j+"-"+i,title+": "+l+" пропуск "+r,"letter",label);
+    e("span",r,label);const out=e("span","",li,"feedback");checks.push({n,key,out,kind:"letter",why});
+   });
+  });
+ }else if(id==="exam"||id==="extra"){
+  e("h2",id==="exam"?"Финиш в формате ЕГЭ":"Резерв на 5–7 минут",form);
+  e("p",id==="exam"?"Найди ряды с одинаковой буквой. Ответ — номера рядов, например 145.":"Сопоставь буквы и номера. Запиши цифры в порядке букв слева.",form,"sub");
+  for(const task of data[id]){
+   const [num,title,rows,key,why]=task;const section=e("section",undefined,form);e("h3","№ "+num+". "+title,section);
+   const ol=e(id==="exam"?"ol":"ul",undefined,section);
+   for(const item of rows)e("li",Array.isArray(item)?item[0].replaceAll("_",".."):item,ol);
+   const label=e("label","Ответ: ",section);const n=inp(num,"Ответ на задание "+num,"digit",label);
+   const code=id==="exam"?rows.map((r,i)=>new Set(r[1]).size===1?String(i+1):"").join(""):key;
+   const out=e("span","",section,"feedback");checks.push({n,key:code,out,kind:id==="exam"?"set":"code",why:id==="exam"?rows.map((r,i)=>"Ряд "+(i+1)+": "+r[1].toUpperCase()+" · "+r[2]+".").join(" "):why});
+  }
+ }else{
+  const [num,title,note,words]=data.groups.find(g=>g[0]===id);
+  e("h2","№ "+num+". "+title,form);e("p","Впиши по одной русской букве. "+note,form,"sub");
+  const ol=e("ol",undefined,form);
+  words.forEach(([prompt,key,why],i)=>{
+   const li=e("li",undefined,ol), label=e("label",undefined,li);
+   const [l,r]=prompt.split("_");e("span",l,label);
+   const n=inp(i,"Слово "+(i+1)+": "+l+" пропуск "+r,"letter",label);e("span",r,label);
+   const out=e("span","",li,"feedback");checks.push({n,key,out,kind:"letter",why});
+  });
+ }
+ const a=e("div",undefined,form,"actions"), test=e("button","Проверить",a,"primary");test.type="submit";
+ const reset=e("button","Очистить ответы",a);reset.type="button";
+ const score=e("p","",form,"score");score.setAttribute("role","status");
+ function review(){
+  let ok=0,filled=0;
+  for(const {n,key,out,kind,why} of checks){
+   const v=n.value.toLowerCase().replace(/[ ,]/g,"").trim();if(v)filled++;
+   const correct=(kind==="set"?v.split("").sort().join(""):v)===key;if(correct)ok++;
+   n.classList.toggle("good",correct);n.classList.toggle("bad",!correct);n.setAttribute("aria-invalid",String(!correct));
+   out.textContent=(correct?"Верно. ":v?"Ответ: "+key.toUpperCase()+". ":"Пропуск. Ответ: "+key.toUpperCase()+". ")+why;
+  }
+  score.textContent="Верно: "+ok+" из "+checks.length+". Заполнено: "+filled+" из "+checks.length+".";
+ }
+ form.addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const values=checks.map(({n})=>n.value.toLowerCase().replace(/[ ,]/g,"").trim());
+  const empty=values.findIndex(v=>!v);
+  if(empty>=0){score.textContent="Заполни все поля раздела, затем проверь ответы.";checks[empty].n.focus();return}
+  h.tested=true;review();
+ });
+ reset.addEventListener("click",()=>{
+  h.values={};h.tested=false;
+  for(const {n,out} of checks){n.value="";n.removeAttribute("aria-invalid");n.classList.remove("good","bad");out.textContent=""}
+  score.textContent="";form.querySelector("input")?.focus()
+ });
+}
+modes.forEach(([id,t],idx)=>{build(id,idx);const b=e("button",t,nav);b.type="button";b.dataset.id=id;b.addEventListener("click",()=>document.getElementById("b"+idx).scrollIntoView())});
+</script></body></html>

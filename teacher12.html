@@ -48,6 +48,45 @@
  #extraFiles{padding:10px}.materialAM{padding:12px 3px}.matActionsAM button,.matActionsAM a{padding:6px 8px}
  .matHeadAM{font-size:18px}.matActionsAM{gap:6px}
 }
+
+#expandAM,#toReportsAM{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;margin:0;font:600 15px/1.35 system-ui}
+#expandAM{background:#155948;color:#fff;border:1px solid #104939;padding:11px 15px}
+#expandAM:hover{background:#0d4436}
+#expandAM svg{width:18px;height:18px}
+#toReportsAM{color:#164d40;background:#e4f2e9;border-color:#bdd7c8}
+#toReportsAM:hover{background:#cfe9dc}
+#focusSheetAM:not(.wideAM) :is(#toReportsAM,#sheetAttemptAM){display:none}
+body.sheetOnlyAM{overflow:hidden}
+body.sheetOnlyAM>header,body.sheetOnlyAM #roomAM>:not(#interactiveAM),body.sheetOnlyAM #interactiveAM>:not(#focusSheetAM){visibility:hidden}
+#focusSheetAM.wideAM{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:#fffdf6;width:100%;height:100%;overflow:hidden}
+#focusSheetAM.wideAM .controlsAM{flex:none;padding:6px clamp(8px,2.5vw,36px);background:#f8fbf9;border-bottom:1px solid #bdd7c8;justify-content:space-between}
+#focusSheetAM.wideAM #previewAM{flex:1;min-height:0;border:0;border-radius:0;height:auto}
+#focusSheetAM.wideAM .controlsAM>a{display:none}
+#focusSheetAM.wideAM :is(select,button){padding:7px 12px;font-size:14px;min-height:36px}
+#focusSheetAM.wideAM #sheetAttemptAM{flex:0 1 auto}
+#focusSheetAM.wideAM #expandAM{order:5}
+#focusSheetAM.wideAM #expandAM .openIconAM,#focusSheetAM:not(.wideAM) #expandAM .closeIconAM{display:none}
+#focusSheetAM.ogeSheetAM .controlsAM label{min-height:34px}
+#focusSheetAM.ogeSheetAM #listNamesAM{accent-color:#155948;width:17px;height:17px;cursor:pointer}
+@media(max-width:970px){
+ #focusSheetAM.ogeSheetAM .controlsAM{gap:6px}
+ #focusSheetAM.ogeSheetAM .controlsAM>b{display:none}
+ #focusSheetAM.ogeSheetAM #part{flex-basis:155px}
+}
+@media(max-width:780px){
+ #focusSheetAM.wideAM #part,#focusSheetAM.wideAM #sheetAttemptAM{display:none}
+ #focusSheetAM.ogeSheetAM .controlsAM{justify-content:space-between}
+ #focusSheetAM.ogeSheetAM .controlsAM :is(select,button){padding:7px 8px;font-size:13px}
+ #focusSheetAM.ogeSheetAM:not(.wideAM) #part{flex-basis:60%}
+ #focusSheetAM.ogeSheetAM .controlsAM>a{font-size:14px}
+}
+@media(max-width:510px){
+ #focusSheetAM.wideAM .controlsAM{gap:4px;padding:4px 5px}
+ #focusSheetAM.wideAM .controlsAM label{font-size:13px!important}
+ #focusSheetAM.wideAM #expandAM svg,#focusSheetAM.wideAM .longLabelAM{display:none}
+ #focusSheetAM.wideAM #namesLabelAM::first-letter{text-transform:uppercase}
+ #focusSheetAM.wideAM #listNamesAM{margin:0}
+}
 </style>
 <main><div id=libraryAM><div class=wrap><h2>План занятий</h2><em>Даты можно изменить в этом браузере</em></div><div id=week></div>
 <div class=catalogAM><section class=sideAM><div class=capAM>Русский язык</div>
@@ -61,8 +100,11 @@
 <div id=interactiveAM><div hidden><button id=egeTab></button><button id=ogeTab></button><b id=sheetTitle></b></div><div class=wrap><div class=private>
 <button class=on id=start12>Начать урок</button> <select id=history12 aria-label="История занятий"></select></div><button id=screen onclick="show()">Показать группе</button></div>
 <section class=private><h2>Ссылка для учеников</h2>Отправьте группе одну ссылку. Ребята вводят фамилию и имя и нажимают «Войти на урок». Попросите нажать «Проверить» после каждого задания. Приём ответов — до 3 часов. Результаты доступны в этом браузере до <span id=untilYearAM>31 августа 2027 года</span> включительно.
-<div id=tools12 hidden><p><input readonly style="width:100%;padding:10px" aria-label="Ссылка на урок" id=invite></p><button id=copy12>Скопировать ссылку</button> <button id=close12>Завершить урок</button></div><p id=status role=status></p></section><section class=private><h2>Кто на уроке <span id="presentCount"></span></h2><div id="presentList" style="overflow:auto"></div></section><div class=controlsAM><b>Рабочий лист</b><label style="display:inline-flex;align-items:center;gap:4px;font-size:14px;cursor:pointer"><input id=listNamesAM type=checkbox checked onchange="inlineAM()"> Фамилии сдавших</label><select aria-label="Упражнение" id=part onchange="jumpAM()"></select><a href="#summaryAM" onclick="event.preventDefault();el('summaryAM').scrollIntoView()">К статистике ↓</a></div>
-<iframe id=previewAM title="Лист преподавателя" allowfullscreen></iframe><div style="scroll-margin-top:90px" id=summaryAM><div id=stats></div></div>
+<div id=tools12 hidden><p><input readonly style="width:100%;padding:10px" aria-label="Ссылка на урок" id=invite></p><button id=copy12>Скопировать ссылку</button> <button id=close12>Завершить урок</button></div><p id=status role=status></p></section><section class=private><h2>Кто на уроке <span id="presentCount"></span></h2><div id="presentList" style="overflow:auto"></div></section><div id=focusSheetAM><div class=controlsAM><b>Рабочий лист</b>
+<button type="button" id=expandAM hidden aria-controls="previewAM" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=openIconAM d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path class=closeIconAM d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg><span id=expandLabelAM>На весь экран</span></button><label style="display:inline-flex;align-items:center;gap:4px;font-size:14px;cursor:pointer"><input id=listNamesAM type=checkbox checked onchange="inlineAM()"> <span id=namesLabelAM>Фамилии сдавших</span></label><select aria-label="Упражнение" id=part onchange="jumpAM()"></select>
+<select id=sheetAttemptAM aria-label="Попытка в рабочем листе"><option>Первая попытка</option><option>После исправлений</option></select>
+<button type=button id=toReportsAM hidden title="К результатам текущего задания"></button><a href="#summaryAM" onclick="event.preventDefault();el('summaryAM').scrollIntoView()">К статистике ↓</a></div>
+<iframe id=previewAM title="Лист преподавателя" allowfullscreen></iframe></div><div style="scroll-margin-top:90px" id=summaryAM><div id=stats></div></div>
 <section><div class=wrap><h2 id=title>Что разобрать?</h2><button onclick="el('previewAM').scrollIntoView({block:'center'})">↑ К листу</button></div>
 <div class=wrap><div class=private><button id=items onclick="people=false;render()">Ошибки по словам</button><button id=pup onclick="people=true;el('only').checked=false;render()">По ученикам</button></div><div><select id=attempt onchange="render()"><option>Первая попытка</option><option>После исправлений</option></select> <label><input id=only type=checkbox checked onchange="render()"> Только ошибки</label></div></div>
 <p id=help></p><div id=board></div></section>
@@ -75,7 +117,9 @@ const el=id=>document.getElementById(id),frame=el('sheet'),esc=v=>String(v).repl
  return norm(v)===norm(a)||a==='замешать'&&norm(v)==='замешаться';
 };
 let meta,real={},demo={},live=false,people=false,shared=false,focusBlock;
-function show(){shared=!shared;el('listNamesAM').checked=!shared;people=false;document.body.classList.toggle('show',shared);el('screen').textContent=shared?'Вернуться в кабинет':'Показать группе';render()}
+function show(){shared=!shared;el('listNamesAM').checked=!shared;people=false;document.body.classList.toggle('show',shared);el('screen').textContent=shared?'Вернуться в кабинет':'Показать группе';
+ updateNamesLabelAM();
+ render()}
 function label(i,j){if(activeDefAM()||courseAM==='oge')return meta[i][1][j][1];let [a,l,c,z]=meta[i][1][j];return z?'Ответ в бланке':l.includes('…')?(c?c.trim():l.replace('…',a.toUpperCase())):c+' · '+l}
 function render(){
 if(!meta)return;inlineAM();
@@ -350,6 +394,8 @@ function libraryRouteAM(){
 
 async function copyAM(){el('publicAM').select();try{await navigator.clipboard.writeText(el('publicAM').value);el('cpAM').textContent='✓ Скопировано'}catch{el('cpAM').textContent='Выделено · Ctrl+C'}}
 function routeAM(){
+ if(sheetBoxAM.classList.contains('wideAM'))collapseSheetAM();
+ el('toReportsAM').hidden=true;
  let match=location.hash.match(/^#(ege|oge)\/(\d+)$/),c=match?.[1],i=Number(match?.[2]),item=catalog[c]?.[i];
  pv.dataset.ready='';if(shared)show();el('only').checked=true;people=false;clearTimeout(timer12);epoch++;real={};lesson12=null;
  el('libraryAM').hidden=!!item;el('roomAM').hidden=!item;
@@ -362,19 +408,71 @@ function routeAM(){
  el('courseAM').href=courseLink(c)+(id?'/'+id:'');el('courseAM').textContent=id?'Материалы в Skillspace ↗':'Курс в Skillspace ↗';if(title.startsWith('Дощинский ·'))el('courseAM').textContent='Открыть сборник на Skillspace ↗';
  el('plainAM').hidden=!url;lessonFilesAM(c,i);el('cpAM').textContent='Скопировать ссылку';
  el('publicAM').value=el('seeAM').href=url?'https://mrnalina93-bit.github.io/'+url:'';
- activeSheetAM=c+'/'+i;let enabled=!!activeDefAM()||i===14;
+ activeSheetAM=c+'/'+i;
+ const isTire=activeSheetAM==='oge/14';
+ sheetBoxAM.classList.toggle('ogeSheetAM',isTire);
+ expandAM.hidden=!isTire;
+ updateNamesLabelAM();
+ let enabled=!!activeDefAM()||i===14;
  el('interactiveAM').hidden=!enabled;el('plainAM').open=!enabled;
  if(enabled){switchAM(c);loadPreview(c)}else pv.removeAttribute('src')
  window.scrollTo(0,0)
 }
-const pv=el('previewAM');
+const pv=el('previewAM'),sheetBoxAM=el('focusSheetAM'),expandAM=el('expandAM');
+function updateNamesLabelAM(){
+ el('namesLabelAM').innerHTML=activeSheetAM==='oge/14'&&!shared?'<span class="longLabelAM">Показывать </span>фамилии':'Фамилии сдавших'
+}
+function sizeSheetAM(wide){
+ sheetBoxAM.classList.toggle('wideAM',wide);
+ document.body.classList.toggle('sheetOnlyAM',wide);
+ expandAM.setAttribute('aria-expanded',String(wide));
+ el('expandLabelAM').textContent=wide?'Свернуть':'На весь экран';
+ pv.contentDocument?.documentElement.classList.toggle('projectAM',wide);
+ if(!wide){
+  expandAM.focus({preventScroll:true});
+  // The host page can change height while new students join.
+  requestAnimationFrame(()=>{
+   if(location.hash==='#oge/14'&&!sheetBoxAM.classList.contains('wideAM'))sheetBoxAM.scrollIntoView({block:'start'})
+  });
+ }
+}
+function collapseSheetAM(){
+ if(document.fullscreenElement===sheetBoxAM){
+  document.exitFullscreen().catch(()=>sizeSheetAM(false));
+ }else sizeSheetAM(false);
+}
+expandAM.onclick=async()=>{
+ if(sheetBoxAM.classList.contains('wideAM'))return collapseSheetAM();
+ el('sheetAttemptAM').selectedIndex=el('attempt').selectedIndex;
+ sizeSheetAM(true);
+ // Leave the same sheet maximised in the tab when native fullscreen is unavailable.
+ if(document.fullscreenEnabled&&sheetBoxAM.requestFullscreen){
+  try{await sheetBoxAM.requestFullscreen()}catch{}
+ }
+};
+document.addEventListener('fullscreenchange',()=>{
+ if(!document.fullscreenElement&&sheetBoxAM.classList.contains('wideAM'))sizeSheetAM(false);
+ if(document.fullscreenElement===sheetBoxAM&&!sheetBoxAM.classList.contains('wideAM'))document.exitFullscreen().catch(()=>{});
+});
+function sheetKeyAM(e){
+ if(e.key==='Escape'&&sheetBoxAM.classList.contains('wideAM')&&!e.target.ownerDocument?.querySelector('dialog[open]'))collapseSheetAM();
+}
+document.addEventListener('keydown',sheetKeyAM);
+el('sheetAttemptAM').onchange=()=>{el('attempt').selectedIndex=el('sheetAttemptAM').selectedIndex;render()};
+el('toReportsAM').onclick=()=>{
+ const box=pv.contentDocument?.querySelector('[id^="groupAM"]');
+ if(box)pv.contentWindow.scrollTo(0,box.getBoundingClientRect().top+pv.contentWindow.scrollY-10)
+};
 const eGroups=[[0,0,'№ 9 · Корни'],[1,1,'№ 10 · Приставки'],[2,2,'№ 11 · Суффиксы'],[3,5,'Диктант · Феликс'],[6,8,'№ 22 · Средства выразительности'],[9,23,'Таблица · Суффиксы причастий'],[24,31,'Устный разбор'],[32,32,'Словарный диктант'],...[0,1,2,3,4].map(j=>[33+j,33+j,'№ 12 · Тренировка '+(j+1)])];
 const oGroups=[[0,6,'Вспоминаем · семь правил'],[7,12,'Пунктуационная разминка'],[13,18,'Сравниваем'],[19,23,'Задание № 4'],[24,33,'Задание № 5'],[34,42,'Пазл']];
 const groupsAM=()=>activeDefAM()?.groups||(courseAM==='ege'?eGroups:oGroups);
 function inGroup(g,i){return g<0||i>=groupsAM()[g][0]&&i<=groupsAM()[g][1]}
 function groupOptions(){return '<option value="-1">Весь рабочий лист</option>'+groupsAM().map(([a,b,title],g)=>'<option value="'+g+'">'+esc(title)+'</option>').join('')}
 function jumpAM(){let g=+el('part').value;render();let doc=pv.contentDocument;
- if(g<0)pv.contentWindow.scrollTo(0,0);
+ if(g<0){
+  if(activeSheetAM==='oge/14')doc.querySelector('[data-act="home"]')?.click();
+  else pv.contentWindow.scrollTo(0,0);
+ }
  else if(activeSheetAM!=='oge/14'){let a=doc.getElementById('b'+groupsAM()[g][0]);if(a)(a.closest('section')||a).scrollIntoView()}
  else doc.querySelectorAll('.navbtn')[g]?.click()}
 function loadPreview(c){
@@ -387,12 +485,45 @@ function loadPreview(c){
   pv.dataset.ready=here;
   if(here==='oge/14'){
    const node=doc.getElementById('main');if(!node)return;
+   doc.addEventListener('keydown',sheetKeyAM);
+   doc.documentElement.classList.toggle('projectAM',sheetBoxAM.classList.contains('wideAM'));
+   const compact=doc.createElement('style');
+   compact.textContent=`
+    @media screen and (min-width:761px) and (max-height:900px){
+     html.projectAM:has(#main .panel) header .wrap{min-height:44px}
+     html.projectAM:has(#main .panel) header .brand small{display:none}
+     html.projectAM:has(#main .panel) header .brand b{font-size:19px}
+     html.projectAM:has(#main .panel) .brand svg{width:30px;height:30px}
+     html.projectAM:has(#main .panel) header .btn{min-height:32px;padding:5px 12px}
+     html.projectAM .chapter:has(.act){margin:7px 0 8px}
+     html.projectAM .chapter:has(.act) .navbtn{padding:5px 3px}
+     html.projectAM .panel{padding-block:10px}
+     html.projectAM .stepbar{padding-bottom:6px;margin-bottom:6px}
+     html.projectAM .q{margin:4px 0 8px}
+     html.projectAM .tools{margin-bottom:6px}
+     html.projectAM .taskrow{padding-block:5px}
+     html.projectAM .actbar{padding:6px 12px;margin:7px 0}
+     html.projectAM [id^="groupAM"]{padding:8px 14px!important;margin:7px 0!important}
+     html.projectAM [id^="groupAM"]>div:nth-child(2){margin:5px 0 4px!important;padding-top:4px!important}
+    }`;
+   doc.head.append(compact);
    const box=doc.createElement('div');node.after(box);
    const monitor=()=>{
     if(activeSheetAM!==here)return;
     const g=Array.from(doc.querySelectorAll('.navbtn')).findIndex(b=>b.classList.contains('act'));
-    if(g<0){box.replaceChildren();return}
-    if(!box.querySelector('#groupAM'+g))box.replaceChildren(mk(g));
+    if(g<0){
+     box.replaceChildren();el('toReportsAM').hidden=true;
+     if(el('part').value!=='-1'){el('part').value='-1';render()}
+     return
+    }
+    const page=Number(node.querySelector('.pager [aria-current="page"]')?.dataset.n);
+    const [first,last]=oGroups[g];
+    const i=Number.isInteger(page)&&page>=first&&page<=last?page:first;
+    if(box.firstElementChild?.id!=='groupAM'+g||box.firstElementChild?.dataset.page!==String(i)){
+     const report=mk(g);report.dataset.page=i;
+     report.setAttribute('aria-label','Статистика · '+(g===5?'Пазл':meta[i][0]));
+     box.replaceChildren(report);
+    }
     if(+el('part').value!==g){el('part').value=g;render()}else inlineAM();
    };
    new MutationObserver(monitor).observe(node,{childList:true});monitor();
@@ -412,7 +543,9 @@ function loadPreview(c){
 }
 const pupilCountAM=new Intl.PluralRules('ru');
 const pupilSortAM=new Intl.Collator('ru',{sensitivity:'base'});
-function groupReportAM(start,end,attempt){
+function groupReportAM(start,end,attempt,identify=false){
+ const tire=activeSheetAM==='oge/14';
+ const numbers=tire&&start<13?Array.from(pv.contentDocument.querySelectorAll('#main .taskrow>.circle'),x=>x.textContent.trim()):[];
  const counts=new Map(),submitted=[];
  let underway=0;
  for(const {log,name} of Object.values(real)){
@@ -425,22 +558,43 @@ function groupReportAM(start,end,attempt){
    fields.forEach((field,j)=>{
     if(field[3]||good(values[j],field))return;
     const context=field[2]?.trim();
-    const key=context?context.replace(/^\d+\.\s+/,''):label(i,j);
+    let key=context?context.replace(/^\d+\.\s+/,''):label(i,j);
+    if(tire&&i<13)key=key.replace(/^(\d+)\.\s+/,(_,n)=>'№ '+(numbers[n-1]||n)+' · ');
+    if(tire&&i>=24&&i<=33){
+     const choice=values[j];
+     if(choice==='Пропуск'){mistakes.add('Ответ пропущен');return}
+     if(/^\d+$/.test(choice)){
+      const positions=Array.from(new Set(field[0]+choice)).filter(n=>choice.includes(n)!==field[0].includes(n));
+      if(positions.length){positions.forEach(n=>mistakes.add('Позиция ('+n+')'));return}
+     }
+    }
     if(key)mistakes.add(key);
    });
   }
   if(complete)submitted.push(name||'Ученик');
   else if(started)underway++;
-  for(const key of mistakes)counts.set(key,(counts.get(key)||0)+1);
+  for(const key of mistakes){
+   if(!counts.has(key))counts.set(key,{n:0,names:[]});
+   const row=counts.get(key);row.n++;
+   if(identify)row.names.push(name||'Ученик');
+  }
  }
- return {submitted:submitted.sort(pupilSortAM.compare),underway,counts:Array.from(counts).sort((a,b)=>b[1]-a[1])};
+ const errors=Array.from(counts,([key,row])=>[key,row.n,row.names.sort(pupilSortAM.compare)]);
+ return {submitted:submitted.sort(pupilSortAM.compare),underway,counts:errors.sort((a,b)=>b[1]-a[1])};
 }
 function inlineAM(){
  if(!pv.contentDocument||!meta||pv.dataset.ready!==activeSheetAM)return;
  const shareNames=el('listNamesAM').checked;
  groupsAM().forEach(([start,end,title],g)=>{
   let box=pv.contentDocument.getElementById('groupAM'+g);if(!box)return;
-  const {submitted,underway,counts}=groupReportAM(start,end,el('attempt').selectedIndex);
+  const tire=activeSheetAM==='oge/14';
+  // This sheet checks one page at a time. The last page has nine puzzle pieces.
+  if(tire&&g!==5)start=end=Number(box.dataset.page);
+  const {submitted,underway,counts}=groupReportAM(start,end,el('attempt').selectedIndex,tire&&shareNames&&!shared);
+  if(tire){
+   el('toReportsAM').hidden=false;
+   el('toReportsAM').textContent='Сдали: '+submitted.length+' ↓';
+  }
   const marker=JSON.stringify([shareNames?submitted:submitted.length,underway,counts]);
   if(box.summaryAM===marker)return;
   box.summaryAM=marker;
@@ -450,12 +604,13 @@ function inlineAM(){
   box.innerHTML='<div style="font:600 16px/1.5 system-ui;color:#214f45;overflow-wrap:anywhere"><span style="display:inline-block;background:#dcece3;color:#114638;padding:3px 10px;border-radius:7px">Сдали: '+submitted.length+'</span>'+names+'</div>'+
    (counts.length?'<div style="font:600 15px/1.5 system-ui;color:#4e625b;margin:10px 0 7px;border-top:1px solid #dfe6dc;padding-top:8px">Где ошиблись</div>'+
    '<ul style="display:flex;flex-wrap:wrap;gap:7px 10px;list-style:none;padding:0;margin:0">'+
-   counts.map(([word,n])=>{
+   counts.map(([word,n,who])=>{
     const unit=({one:'ученик',few:'ученика',many:'учеников'})[pupilCountAM.select(n)];
+    const pupils=who.length?'<div style="font:500 15px/1.4 system-ui;color:#804153;margin-top:3px">'+who.map(esc).join(', ')+'</div>':'';
     return '<li style="display:flex;align-items:center;gap:12px;max-width:100%;padding:7px 12px;border-radius:9px;background:#edf2eb;font:16px/1.45 system-ui">'+
-     '<b style="overflow-wrap:anywhere;font-size:17px">'+esc(word)+'</b>'+
+     '<div style="min-width:0;overflow-wrap:anywhere"><b style="font-size:17px">'+esc(word)+'</b>'+pupils+'</div>'+
      '<span style="white-space:nowrap;color:#8b2f43;font-weight:650">'+n+' '+unit+'</span></li>';
-   }).join('')+'</ul>':'');
+   }).join('')+'</ul>':tire&&submitted.length&&!underway?'<div style="margin-top:7px;color:#186253">Все сдавшие выполнили задание без ошибок.</div>':'');
  });
 }
 window.addEventListener('hashchange',routeAM);

@@ -1,0 +1,137 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>№ 13 · НЕДО- или не до-?</title>
+<style>
+*{box-sizing:border-box}html{--g:#103f37;--ink:#193f38;--sand:#f3cc85;--r:#a51e39;--p:#fff8e9;--m:#ebf3ef;--line:#c8d8d1}body{margin:0;background:#f2f6f4;color:var(--ink);font:16px/1.44 'Segoe UI',Arial,sans-serif}
+main{width:min(100%,850px);margin:auto;background:white;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+header{padding:16px 5% 19px;background:var(--g);color:#fff8e9;border-bottom:3px solid var(--sand)}
+.top,footer,.row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.top{font-size:13px;font-weight:600;letter-spacing:.025em;color:var(--sand)}.top span{white-space:nowrap}h1,h2,.example{font-family:Georgia,'DejaVu Serif',serif}h1{font-size:clamp(23px,3.8vw,30px);margin:7px 0 0;line-height:1.16}h2{font-size:21px;margin:6px 0}section{padding:16px 5% 18px}
+p{margin:0 0 12px}.muted{color:#4b645d;font-size:14px}.kicker{font-size:13px;font-weight:bold;color:#406e61;letter-spacing:.03em}
+progress{width:100%;height:5px;border:none;display:block;margin:6px 0 14px;accent-color:#28755e;border-radius:6px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--m)}progress::-webkit-progress-value{background:#28755e}
+.example{font-size:clamp(18px,3vw,22px);padding:13px 15px;background:var(--p);margin-bottom:13px;border-radius:10px;overflow-wrap:anywhere}
+mark{background:none;color:var(--r);font-weight:bold}u{text-decoration:underline #b47713 2px;text-underline-offset:3px}
+button,select{cursor:pointer;background:white;font:600 15px/1.3 'Segoe UI',Arial,sans-serif;color:var(--g);padding:10px 14px;border:1px solid var(--line);border-radius:10px;max-width:100%;touch-action:manipulation}
+button:hover:not(:disabled),select:hover{border-color:var(--g);background:#eff7f3}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #d59a37;outline-offset:2px}
+button[aria-pressed=true],button.dark{background:var(--g);color:white;border-color:var(--g)}
+button[aria-pressed=true]:hover:not(:disabled),button.dark:hover:not(:disabled){background:#235f50}
+button:disabled,select:disabled{opacity:1;cursor:default}
+.opts{display:flex;gap:6px;flex-wrap:wrap}.row{padding:8px 0;border-bottom:1px solid #e6edea;font-size:15px}
+.row .opts{flex-shrink:0}.row button{min-width:60px;padding:8px 10px}
+.row.spell{border-bottom:0;font-weight:600;margin:6px 0 2px}
+select{max-width:100%;white-space:normal;width:100%;margin-bottom:8px}
+.feedback{margin:10px 0;padding:12px 14px;border-radius:10px;background:var(--m);font-size:15px}
+.feedback.bad{background:#fff1ec;color:#852338}.feedback:empty{display:none}
+button.bad,select.bad{background:#fff0eb;color:var(--r);border-color:#b53349}button.good,select.good{background:#e2f4e8;color:#145035;border-color:#419371}
+footer{padding-top:10px;flex-wrap:wrap}footer button.dark{margin-left:auto}
+.bank,.slots{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+.bank{padding:4px 0 12px}.bank:empty{padding:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{background:#f2f7f4;padding:10px;border:1px dashed #88a89f;border-radius:11px;min-width:0}
+.col:first-child{background:var(--p);border-color:#c5a664}
+.col>button{display:block;width:100%;background:transparent;text-align:left;border:none;padding:2px}
+.col small{display:block;font-size:13px;margin:4px 0 7px;font-weight:400}
+.slots{min-height:44px}
+.chip{padding:8px 10px;font-weight:500;overflow-wrap:anywhere}
+.chip[aria-pressed=true]{box-shadow:0 0 0 2px #f4cb82}
+ol{font-size:15px;margin:10px 0;padding-left:22px}li{margin:7px 0}
+#end{text-align:center}.fine{font-size:12px;color:#527066;text-align:center;padding:8px}
+@media(max-width:540px){section{padding:12px}.top{font-size:12px;gap:4px}header{padding:12px}.row{gap:6px;font-size:14px}.row button{min-width:46px;padding:8px}.row.spell{align-items:flex-start;flex-direction:column}.col{padding:6px}.col>button,.chip{font-size:14px}.chip{padding:7px 5px}.cols{gap:6px}.example{padding:10px}.opts button{font-size:14px}.kicker{font-size:12px}.muted{font-size:13px}}
+</style></head>
+<body><!--ROOM-AM--><main><header><div class="top">Академия тётушки ФИПИ<span>ЕГЭ · № 13</span></div><h1>НЕДО- или не до-?</h1></header>
+<section id="b0"><p class="muted" id="intro">Сначала определи смысл, затем выбери написание. Обращай внимание на детали ситуации.</p><div id="work"></div><div role="status" aria-live="polite" class="feedback" id="fb"></div><footer><span class="muted" id="hint"></span><button class="dark" id="go">Проверить</button></footer></section></main>
+<div class="fine">«Однажды на уроке…» · Алина Мироненко</div>
+<script>
+(()=>{
+const N=5,items=[["Запасов на всех не хватало, и люди месяцами (не)доедали.", "Пара 1", "доедали", 0, "Люди получали меньше пищи, чем нужно. Приставка недо- передаёт нехватку."], ["Дети часто (не)доедали кашу и оставляли по несколько ложек на тарелке.", "Пара 1", "доедали", 1, "Каша оставалась на тарелках. Действие не доводили до конца."], ["Повар так и (не)доварил суп до конца, потому что отключили свет.", "Пара 2", "доварил", 1, "Варку прервал сбой электричества. Повар не закончил варить суп."], ["Повар слегка (не)доварил рис, чтобы тот дошёл до готовности в духовке.", "Пара 2", "доварил", 0, "Рис сварен меньше, чем требуется для полной готовности. Можно противопоставить «переварил»."], ["Вожатый (не)досмотрел за малышом, и тот выбежал за ворота.", "Пара 3", "досмотрел", 0, "Вожатый уделил ребёнку недостаточно внимания, упустил его из виду."], ["Я так и (не)досмотрел фильм до конца, потому что уснул.", "Пара 3", "досмотрел", 1, "Просмотр прервался до финала. Частица «не» отрицает действие «досмотрел»."], ["Отец переживал, что (не)долюбил сына, слишком редко обнимал его.", "Ещё один пример", "долюбил", 0, "Сыну досталось меньше любви, чем было нужно. Значение недостаточности передаёт приставка недо-."]],get=id=>document.getElementById(id),work=get('work'),go=get('go'),fb=get('fb'),hint=get('hint')
+let seq,index,correct,chosen,values,move,failed,assigned,checked,selected
+const groups=N===2?items.map(r=>r[1]).sort((a,b)=>a.localeCompare(b,'ru')):[]
+const questions=['Есть противопоставление с союзом «а»?','Есть усиление отрицания («отнюдь», «ничуть», «далеко», «нисколько» или слово с ни-)?','Это краткое причастие?','У причастия есть зависимое слово?']
+function say(msg,bad=false){fb.innerHTML=msg;fb.className='feedback'+(bad?' bad':'')}
+function clear(){say('');go.textContent='Проверить';hint.textContent='';checked=false;go.onclick=check}
+function start(order){index=0;seq=order;correct=0;failed=[];get('intro').hidden=false;clear()
+ if(N===1){assigned=items.map(()=>-1);selected=-1;board()}else card()
+}
+function again(){start(items.map((_,i)=>i));window.scrollTo(0,0)}
+function chip(i){
+ const word=items[i][0],tag=checked?(items[i][1]===assigned[i]?'good':'bad'):''
+ return '<button class="chip '+tag+'" data-i="'+i+'" draggable="'+(!checked)+'" aria-pressed="'+(selected===i)+'" '+(checked?'disabled':'')+'>'+(checked?(tag==='good'?'✓ ':'✗ '):'')+word+'</button>'
+}
+function board(){
+ const list=k=>assigned.map((c,i)=>c===k?chip(i):'').join('')
+ work.innerHTML='<div class="bank">'+list(-1)+'</div><div class="cols">'+['Без «не» не употребляется','Без «не» употребляется'].map((name,k)=>'<div class="col" data-k="'+k+'"><button '+(checked?'disabled':'')+'>'+name+'<small>'+(k?'Возможны оба варианта. Проверяю часть речи и контекст':'Пишу слитно')+'</small></button><div class="slots">'+list(k)+'</div></div>').join('')+'</div>'
+ const put=(k,i)=>{if(checked)return;if(i<0){say('Сначала выбери слово.');return}assigned[i]=k;selected=-1;say('');board()}
+ work.querySelectorAll('.chip').forEach(b=>{
+ const i=+b.dataset.i
+ b.onclick=e=>{e.stopPropagation();selected=i===selected?-1:i;board();say('');work.querySelectorAll('.chip').forEach(t=>{if(+t.dataset.i===i)t.focus({preventScroll:true})})}
+ b.ondragstart=e=>{move=i;e.dataTransfer.setData('text/plain',String(i))}
+ b.ondragend=()=>move=null
+ })
+ work.querySelectorAll('.col').forEach(c=>{c.onclick=()=>put(+c.dataset.k,selected);c.ondragover=e=>e.preventDefault();c.ondrop=e=>{e.preventDefault();if(Number.isInteger(move))put(+c.dataset.k,move);move=null}})
+ hint.textContent=selected>=0?'Выбрано '+items[selected][0]+' · нажми на колонку':'Распределено '+assigned.filter(x=>x>=0).length+' из '+items.length
+}
+function picker(label,options,key,row=true){
+ const k=values.length
+ values.push(key)
+ const buttons='<div class="opts">'+options.map((t,v)=>'<button data-k="'+k+'" data-v="'+v+'" aria-pressed="false">'+t+'</button>').join('')+'</div>'
+ return '<div class="'+(row?'row':'')+'" role="group" aria-label="'+label+'">'+(row?'<span>'+label+'</span>':'')+buttons+'</div>'
+}
+function card(){
+ clear();chosen=[];values=[]
+ const [s,t,w,a]=items[seq[index]],progress=(index+1)+' из '+seq.length
+ let content='<div class="top kicker"><span>'+(N===2?'Часть речи':t)+'</span><span>'+progress+'</span></div><progress value="'+(index+1)+'" max="'+seq.length+'"></progress>'
+ content+='<div class="example">'+s.replace('(не)'+w,'<mark>(не)'+w+'</mark>').replace('{','<u>').replace('}','</u>')+'</div>'
+ if(N===2){
+ values.push(groups.indexOf(t))
+ content+='<select aria-label="Часть речи"><option value="">Выбери часть речи или форму</option>'+groups.map((g,k)=>'<option value="'+k+'">'+g+'</option>').join('')+'</select>'
+ }
+ if(N===3) [...a].forEach((v,k)=>content+=picker(questions[k],['Да','Нет'],v==='1'?0:1))
+ if(N===4)content+=picker('Что подсказывает слово?',['Усиливает признак','Усиливает отрицание','Помогает подобрать синоним'],a,false)
+ if(N===5)content+=picker('Какой смысл?',['Меньше нужного','Действие не завершено'],a,false)
+ const separate=N===2||N===3&&a.includes('1')||N>=4&&a===1
+ const choices=['не'+w,'не '+w]
+ if(seq[index]%3===1)choices.reverse()
+ content+='<div class="row spell">Как пишем?'+picker('Написание',choices,choices.indexOf((separate?'не ':'не')+w),false)+'</div>'
+ work.innerHTML=content
+ const sel=work.querySelector('select')
+ if(sel)sel.onchange=()=>{chosen[0]=sel.value===''?null:+sel.value;say('')}
+ work.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ const k=+b.dataset.k
+ chosen[k]=+b.dataset.v
+ b.parentElement.querySelectorAll('button').forEach(other=>other.setAttribute('aria-pressed',String(other===b)));say('')
+ })
+ hint.textContent='Верно в этом раунде · '+correct
+}
+function check(){
+ if(checked)return
+ if(N===1){
+ if(assigned.includes(-1)){say('Распредели все слова по двум колонкам.');return}
+ checked=true;failed=seq.filter(i=>assigned[i]!==items[i][1]);board()
+ say('<b>Верно '+(items.length-failed.length)+' из '+items.length+'.</b> '+(failed.length?'<ol>'+failed.map(i=>'<li>'+items[i][0]+' — '+items[i][2]+'</li>').join('')+'</ol>':'Ненавидеть, нелепый, недоумевать пишем слитно. Для остальных слов проверяем часть речи и смысл предложения.'),!!failed.length)
+ go.textContent=failed.length?'Попробовать ещё раз':'Повторить';go.onclick=again;return
+ }
+ if(values.some((_,k)=>chosen[k]==null)){say('Сначала ответь на все вопросы и выбери написание.');return}
+ checked=true
+ const [s,t,w,a,e]=items[seq[index]]
+ work.querySelectorAll('button').forEach(b=>{
+ b.disabled=true;const ok=values[+b.dataset.k]===+b.dataset.v
+ if(ok||b.getAttribute('aria-pressed')==='true'){b.className=ok?'good':'bad';b.textContent=(ok?'✓ ':'✗ ')+b.textContent}
+ })
+ const sel=work.querySelector('select')
+ if(sel){sel.disabled=true;sel.className=chosen[0]===values[0]?'good':'bad'}
+ const ok=values.every((v,k)=>chosen[k]===v)
+ if(ok)correct++;else failed.push(seq[index])
+ const right=work.querySelector('.spell button.good').textContent.slice(2)
+ say('<b>'+(ok?'Верно! ':'Проверь выделенные ответы. ')+'</b>'+s.replace(/[{}]/g,'').replace('(не)'+w,'<b>'+right+'</b>')+'<br>'+(N===2?a:e),!ok)
+ hint.textContent='Верно в этом раунде · '+correct
+ go.textContent=index===seq.length-1?'Показать итог':'Дальше →'
+ go.onclick=()=>{index++;if(index===seq.length)finish();else card();window.scrollTo(0,0)}
+}
+function finish(){
+ get('intro').hidden=true;say('');hint.textContent=''
+ work.innerHTML='<div id="end"><h2>Верно '+correct+' из '+seq.length+'</h2><p>'+(failed.length?'Повтори только те примеры, в которых были ошибки.':'Отлично! Можно продолжать урок.')+'</p></div>'
+ if(failed.length){const b=document.createElement('button');b.textContent='Повторить ошибки';b.onclick=()=>start([...failed]);work.append(b)}
+ go.textContent='Начать заново';go.onclick=again
+}
+again()
+})()
+</script></body></html>

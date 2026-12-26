@@ -203,25 +203,99 @@ body.sheetOnlyAM>header,body.sheetOnlyAM #roomAM>:not(#interactiveAM),body.sheet
 </div>
 <div id="hpDash" hidden>
 <style>
-#hpDash{color:#143e37;padding-bottom:50px}#hpDash h2{margin:12px 0}#hpDash section{padding:clamp(12px,2vw,24px);background:white;border-radius:20px;margin-top:16px}
+#hpDash{color:#143e37;padding-bottom:50px;--pine:#125542;--red:#a02f3c;--line:#dce7e2;--muted:#526c66;font-variant-numeric:tabular-nums}
+#hpDash h2{margin:8px 0 14px}#hpDash section{padding:clamp(12px,1.7vw,22px);margin:14px 0}
 #hpDash .hpFlex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#hpDash select{max-width:100%;padding:10px}#hpDash button,#hpOpen{padding:10px 15px;border-radius:12px;font:600 15px system-ui}
-#hpOpen,#hpStart{background:#155743;color:white;text-decoration:none}
-#hpDash .hpScroll{overflow:auto}#hpDash table{width:100%;font-size:15px;line-height:1.45}
-#hpDash td,#hpDash th{padding:10px;border-bottom:1px solid #e1ebe5;white-space:normal;text-align:left;overflow-wrap:anywhere}
-#hpDash .yes{color:#116849}#hpDash .no{color:#a43436}#hpDash small{font-size:14px;color:#51665f}
-#hpDash .sel{background:#e5f4ed}#hpDash button.pick{padding:5px 8px;white-space:nowrap}#hpDash summary{cursor:pointer}
+#hpDash select,#hpDash button,#hpOpen{padding:9px 13px;border-radius:10px;font:600 15px system-ui;margin:0}
+#hpDash button:focus-visible,#hpDash summary:focus-visible{outline:3px solid #bc8423;outline-offset:2px}
+#hpOpen,#hpStart,#hpDash button[aria-pressed=true]{background:var(--pine);color:white;text-decoration:none}
+#hpDash p{margin:7px 0}#hpDash .hpHint,#hpStatus,#hpDash .hpSub{color:var(--muted);font:14px/1.45 system-ui}
+#hpDash .hpSub{display:block;font-size:13px;margin-top:3px}#hpStatus{flex:1 1 270px}#hpDash summary{cursor:pointer}
+#hpDash .hpTop{margin-top:8px}#hpDash .hpTop summary{font-size:14px}
+#hpDash #hpRoster{border-bottom:1px solid var(--line);margin:0 0 14px;padding-bottom:13px}
+#hpCount{font:700 20px Georgia}#hpDash .hpTools{justify-content:space-between;margin-bottom:12px}
+#hpDash .hpSwitch{display:inline-flex;background:#eff4f1;border-radius:12px;padding:4px}
+#hpDash .hpSwitch button{border:0}#hpDash .hpSwitch button[aria-pressed=false]:not(:hover){background:none}
+#hpDash .hpFilter{padding:12px 0;border-top:1px solid var(--line);gap:10px 16px}
+#hpDash label{font-size:15px;cursor:pointer}#hpDash input[type=checkbox]{width:17px;height:17px;vertical-align:-3px;accent-color:var(--pine)}
+#hpDash .hpBox{border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:17px 0 0;background:white;scroll-margin-top:12px}
+#hpDash .hpTitle{padding:12px 15px;background:#e8f2ed}
+#hpDash h3{margin:0;font:700 18px/1.35 system-ui;color:#123f35}#hpDash .hpTitle p{margin:4px 0 0;line-height:1.4}
+#hpDash .hpTag{display:inline-block;font:600 13px/1.2 system-ui;color:#346759;margin-right:10px}
+#hpDash table{width:100%;font-size:15px;line-height:1.38;table-layout:fixed}
+#hpDash th,#hpDash td{padding:9px 13px;border:0;border-bottom:1px solid #e6eeea;white-space:normal;text-align:left;overflow-wrap:anywhere;vertical-align:middle}
+#hpDash tbody tr:last-child>td{border-bottom:none}
+#hpDash thead th{background:#215d51;color:white;font:600 14px/1.3 system-ui}
+#hpDash .hpNum{width:11%;text-align:center}
+#hpDash .hpKey{width:22%}
+#hpDash .hpQuestion th{font-weight:600;background:#eff4f2;color:#2d5048}
+#hpDash tr.hpLine{cursor:pointer;scroll-margin-top:14px}
+#hpDash tr.hpLine:hover,#hpDash tr.hpLine:focus-within{background:#f0f8f5}
+#hpDash .hpLine button{background:transparent;padding:0;border:0;color:inherit;text-align:left;width:100%;display:flex;align-items:baseline;gap:8px;overflow-wrap:anywhere;font-weight:550;line-height:1.4}
+#hpDash .hpLine button::before{content:'▸';color:#51776e}
+#hpDash .hpLine button[aria-expanded=true]::before{content:'▾'}
+#hpDash .hpLine button>span{min-width:0}
+#hpDash .hpMeter{display:flex;height:5px;border-radius:5px;overflow:hidden;margin-top:6px;max-width:230px;background:#e6ebe9}
+#hpDash .hpMeter span:first-child{background:#369778}#hpDash .hpMeter span:last-child{background:#cc5155}
+#hpDash .hpOK{color:#106447}#hpDash .hpNo{color:var(--red)}
+#hpDash .hpValue{font-weight:700;font-size:16px}
+#hpDash .hpValue.hpNo:not(.hpZero){background:#fff1ee}
+#hpDash .hpValue.hpZero{font-weight:450;color:#71827e}
+#hpDash .hpHot .hpValue.hpNo{background:#fbd7cd;color:#8f1b29}
+#hpDash .hpHot>td:first-child{box-shadow:inset 4px 0 #c94d44}
+#hpDash .hpMore>td{background:#f5f8f6;padding:12px 18px}
+#hpDash .hpReply{display:grid;grid-template-columns: minmax(100px,1fr) 2fr;gap:12px;padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#hpDash .hpReply:last-child{border-bottom:0}
+#hpDash .hpScroll{overflow:auto}#hpDash .hpScroll table{min-width:780px}
+#hpDash #hpScores button{padding:5px 8px;white-space:nowrap;font-size:14px}
+#hpDash #hpScores th:first-child{width:21%}
+#hpDash .hpPupil{border-bottom:1px solid var(--line);margin:0;padding:0}
+#hpDash .hpPupil summary{padding:13px 10px}#hpDash .hpPupil[open] summary{background:#ebf4ef}
+#hpDash .hpPupil summary>span{display:inline-flex;width:calc(100% - 25px);gap:4px 18px;flex-wrap:wrap;justify-content:space-between;overflow-wrap:anywhere;vertical-align:middle}
+#hpDash .hpReport{font-size:14px;font-weight:500}#hpDash .hpReport b{white-space:nowrap}
+#hpDash #hpHighlight{background:#fff5e3;border:1px solid #f1dfbf;padding:10px 14px;border-radius:10px;color:#76441e;margin:8px 0}
+#hpDash #hpHighlight button{padding:3px 8px;font-size:14px;border-color:#ecd0b4;margin:2px 4px}
+#hpDash #hpHighlight button:not(:hover){color:#803125}
+#hpDash .hpEmpty{padding:18px 0;color:var(--muted)}
+#hpDash .hpMobile{display:none}
+@media(max-width:800px){
+ #hpDash td,#hpDash th{padding:8px 6px;font-size:14px}
+ #hpDash .hpNum{width:14%}#hpDash .hpKey{display:none}
+ #hpDash .hpMobile{display:block;font-size:13px;color:var(--muted);margin:3px 0 0 16px}
+ #hpDash .hpWide{display:none}#hpDash .hpShort{display:inline}
+ #hpDash .hpLine button{font-size:14px;gap:5px}
+ #hpDash .hpTitle{padding:10px}#hpDash h3{font-size:16px}
+ #hpDash .hpFilter,#hpDash .hpFlex{gap:7px}
+ #hpDash select,#hpDash button,#hpOpen{font-size:14px;padding:9px}
+ #hpDash .hpPupil td{vertical-align:top}
+}
+@media(min-width:801px){#hpDash .hpShort{display:none}}
+@media(min-width:801px){
+ #hpDash .hpFlex.hpTop{margin-top:4px}
+ #hpDash #hpRoster{margin-bottom:10px;padding-bottom:10px}
+ #hpDash .hpTools{margin-bottom:8px}
+ #hpDash .hpFilter{padding:8px 0}
+ #hpDash .hpHint{font-size:13px}
+ #hpDash #hpHighlight{margin:4px 0 7px;padding:7px 12px}
+ #hpDash .hpBox{margin-top:12px}
+ #hpDash .hpTitle{padding:9px 13px}
+ #hpDash .hpLine td{padding-top:7px;padding-bottom:7px}
+}
 </style>
 <a href="#course/ege">← Все уроки ЕГЭ</a>
 <h2>Гарри Поттер · За философским камнем</h2>
-<div class="hpFlex"><button id="hpStart">Начать урок</button><select aria-label="История занятий" id="hpList"></select><a target="_blank" rel="noopener noreferrer" id="hpOpen" hidden>Открыть игру ↗</a><button id="hpClose" hidden>Завершить урок</button></div>
-<p id="hpStatus" role="status"></p>
-<small>Откройте игру в отдельной вкладке и показывайте в Zoom только её. Копируйте ссылки по очереди внутри игры. Для всех пяти комнат ученику нужен один браузер на одном устройстве. Для другой группы нажмите «Начать урок» здесь.</small>
-<section><h2 id="hpCount">На уроке</h2>
-<div class="hpFlex"><select id="hpMode" aria-label="Попытка"><option>Первая попытка</option><option>После исправлений</option></select><small>Нажмите на результат, чтобы увидеть ответы. Пропуски не считаются ошибками.</small></div>
-<div class="hpScroll" id="hpScores"></div></section>
-<section><div class="hpFlex"><h2>Ответы</h2><select id="hpWho" aria-label="Ученик"></select><select id="hpWhere" aria-label="Комната"></select><label><input id="hpBad" type="checkbox"> Только ошибки</label></div>
-<p id="hpNote"></p><div class="hpScroll" id="hpDetail"></div></section></div>
+<div class="hpFlex"><button id="hpStart">Начать урок</button><select aria-label="История занятий" id="hpList"></select><a target="_blank" rel="noopener noreferrer" id="hpOpen" hidden>Открыть игру</a><button id="hpClose" hidden>Завершить урок</button></div>
+<div class="hpFlex hpTop"><p id="hpStatus" role="status"></p><details><summary>Как провести урок</summary><p class="hpHint">Показывайте в Zoom только вкладку игры. Копируйте ссылки по очереди внутри игры. Для всех пяти комнат ученику нужен один браузер на одном устройстве. Для другой группы нажмите «Начать урок» здесь.</p></details></div>
+<section>
+<details id="hpRoster"><summary><span id="hpCount">На уроке · 0</span> <span class="hpHint"> · Список и баллы по комнатам</span></summary>
+<div class="hpScroll" id="hpScores"></div></details>
+<div class="hpFlex hpTools"><div class="hpSwitch"><button id="hpQuestions" aria-pressed="true">По заданиям</button><button id="hpPupils" aria-pressed="false">По ученикам</button></div>
+<div class="hpFlex"><select id="hpWhere" aria-label="Комната"></select><select id="hpMode" aria-label="Попытка"><option>Первая попытка</option><option>После исправлений</option></select></div></div>
+<div class="hpFlex hpFilter"><select id="hpSort" aria-label="Порядок заданий"><option>По порядку</option><option>Сначала больше ошибок</option></select><select id="hpWho" aria-label="Ученик" hidden></select><label><input id="hpBad" type="checkbox"> Только ошибки</label><span class="hpHint" id="hpNote"></span></div>
+<div id="hpHighlight" hidden></div>
+<div class="hpHint" id="hpHint"></div>
+<div id="hpDetail"></div>
+</section></div>
 <div id=libraryAM><div class=wrap><h2>План занятий</h2><em>Даты можно изменить в этом браузере</em></div><div id=week></div>
 <div class=catalogAM><section class=sideAM><div class=capAM>Русский язык</div>
 <button id=homeege onclick="changeAM('ege','course')">ЕГЭ</button><button id=homeoge onclick="changeAM('oge','course')">ОГЭ</button>
@@ -763,47 +837,215 @@ const $=n=>el('hp'+n),note=t=>$('Status').textContent=t
 let rows=[],session,version=0,timer,group=[],last='',closed=false
 function opts(node,labels){node.replaceChildren(...labels.map((v,i)=>new Option(v,i-1)))}
 opts($('Where'),['Все комнаты',...rooms])
+const compact=matchMedia('(max-width: 800px)');compact.addEventListener('change',()=>{if(!$('Dash').hidden)render()})
+let byPupil=false
+const openWords=new Set(),openPupils=new Set()
+const starts=rooms.map((_,l)=>tasks.findIndex(d=>d.l===l))
+const prompts={
+ 4:'Выбери все слова, в которых верно выделена ударная гласная.',
+ 5:'Выбери пароним, который подходит по смыслу.',
+ 6:'Найди и вычеркни лишнее слово.',
+ 7:'Исправь выделенную форму слова.',
+ 8:'Определи вид грамматической ошибки в предложении.',
+ 9:'Заполни три пропуска в корнях слов. Различай О и Ё.',
+ 10:'Выбери ключ с буквами для трёх пропусков по порядку. Знак «–» означает отсутствие буквы.',
+ 11:'Выбери ключ с буквами для двух пропусков по порядку.',
+ 12:'Выбери ход с парой букв, которая подходит обоим словам по порядку.',
+ 22:'Определи средство выразительности в отрывке.'
+}
+const names={4:'Ударения',5:'Паронимы',6:'Лишнее слово',7:'Формы слов',8:'Грамматические ошибки',9:'Корни',10:'Приставки',11:'Суффиксы',12:'Окончания глаголов и суффиксы причастий',22:'Средства выразительности'}
+const gaps=d=>d.n>=9&&d.n<=12
+const multi=d=>d.n===4||gaps(d)
+const number=i=>i-starts[tasks[i].l]+1
+const sentence=d=>d.q.replaceAll('_','…')
 function decode(d,v){
  if(v==null)return '—'
  if(d.n===4)return [...v].map(k=>d.o[k]??k).join(', ')
  return [7,9].includes(d.n)?v:typeof d.o?.[v]==='string'?d.o[v]:v
 }
 const correct=(d,v)=>v===d.a||d.n===6&&d.o[v]==='свои'
-function attempts(p,i){const pair=p.log?.[i];return pair?.[1]||pair?.[0]||[]}
-function render(){
- const mode=$('Mode').selectedIndex,who=+$('Who').value,where=+$('Where').value
- const val=(p,i)=>attempts(p,i).at(mode?-1:0)
- $('Count').textContent='На уроке · '+group.length
- let body='',detail='',total=0,passed=0
- group.forEach((p,k)=>{
- let cells=''
- for(let l=-1;l<5;l++){
- let count=0,ok=0,size=0
- tasks.forEach((d,i)=>{if(l>=0&&d.l!==l)return;size++;const v=val(p,i);if(v!=null){count++;if(correct(d,v))ok++}})
- cells+='<td><button class="pick" data-person="'+k+'" data-room="'+l+'">'+(count?ok+' из '+count:'—')+'</button><br><small>'+count+' / '+size+' отв.</small></td>'
- }
- body+='<tr class="'+(k===who?'sel':'')+'"><th>'+esc(p.name)+'<br><small>'+(p.joined?new Date(p.joined*1000).toLocaleTimeString('ru-RU'):'')+'</small></th>'+cells+'</tr>'
- })
- $('Scores').innerHTML=body?'<table style="min-width:780px"><tr><th>Ученик</th><th>Верно из данных ответов</th>'+rooms.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+body+'</table>':'<p>Здесь появятся ученики, когда войдут в игру.</p>'
- tasks.forEach((d,i)=>{
- if(where>=0&&where!==d.l)return
- group.forEach((p,k)=>{
- if(who>=0&&who!==k)return
- const v=val(p,i),ok=correct(d,v),a=attempts(p,i)
- if(v!=null){total++;if(ok)passed++}
- if($('Bad').checked&&(ok||v==null))return
- const answer=x=>x==null?'—':'<span class="'+(correct(d,x)?'yes':'no')+'">'+(correct(d,x)?'✓ ':'✗ ')+esc(decode(d,x))+'</span>'
- detail+='<tr><td>'+esc(p.name)+'</td><td><small>'+rooms[d.l]+' · '+(i-[0,9,17,27,32][d.l]+1)+' · ЕГЭ № '+d.n+'</small><br>'+esc(d.q)+'</td><td>'+answer(v)+(a.length>1?'<br><small>'+a.map(answer).join(' → ')+'</small>':'')+'</td><td>'+esc(decode(d,d.a))+'</td></tr>'
- })
- })
- $('Note').textContent='Верно '+passed+' из '+total+' полученных ответов. Стрелки показывают ход исправлений.'
- $('Detail').innerHTML=detail?'<table style="min-width:650px"><tr><th>Ученик</th><th style="width:39%">Задание</th><th>Ответ ученика</th><th>Верный ответ</th></tr>'+detail+'</table>':total?'Ошибок нет.':'Пока нет ответов.'
+const keyOf=d=>d.n===6&&d.o.includes('свои')?'свои или собственные':decode(d,d.a)
+function attempts(p,i){
+ const pair=p.log?.[i],a=pair?.[1]?.length?pair[1]:pair?.[0]
+ return Array.isArray(a)?a.filter(x=>x!=null&&x!=='').map(String):[]
 }
-$('Scores').onclick=e=>{let b=e.target.closest('button.pick');if(!b)return;$('Who').value=b.dataset.person;$('Where').value=b.dataset.room;$('Bad').checked=false;render();$('Who').scrollIntoView({block:'center'})}
-for(const n of ['Who','Where','Mode','Bad'])$(n).onchange=render
+function part(d,v,j){
+ if(v==null)return null
+ if(d.n===4)return v.includes(String(j))?'Выбрать':'Не выбирать'
+ if(gaps(d)){
+  const letter=decode(d,v)[j]
+  return letter==='-'?'Без буквы':letter?.toUpperCase()??null
+ }
+ return decode(d,v)
+}
+const stressFix=new Map([['газопрОвод','газопровОд'],['крЕмень','кремЕнь'],['сОздав','создАв'],['сосредоточЕние','сосредотОчение']])
+function keyDisplay(d,word,key){
+ if(d.n===4&&stressFix.has(word))return 'Не выбирать · '+esc(stressFix.get(word))
+ if(gaps(d)&&word.includes('…')){
+  const [left,right]=word.split('…')
+  return key==='Без буквы'?esc(left+right)+' · без буквы':esc(left)+'<b class="hpOK">'+esc(key)+'</b>'+esc(right)
+ }
+ return esc(key)
+}
+function splitQuestion(q){
+ const {d,i,answers}=q
+ const words=d.n===4?d.o:gaps(d)?sentence(d).split(', '):[sentence(d)]
+ return words.map((word,j)=>{
+  const key=multi(d)?part(d,d.a,j):keyOf(d)
+  const data=answers.map(a=>{
+   const value=part(d,a.v,j)
+   return {...a,value,ok:multi(d)?value===key:a.ok}
+  }).filter(a=>a.value!=null)
+  const bad=data.filter(a=>!a.ok).length
+  return {d,i,j,word,key,data,bad,good:data.length-bad,id:i+'-'+j,idx:number(i)+(multi(d)?'.'+(j+1):'')}
+ })
+}
+function render(){
+ const where=+$('Where').value,who=+$('Who').value,only=$('Bad').checked,rank=$('Sort').selectedIndex===1
+ const mode=$('Mode').selectedIndex
+ const all=tasks.map((d,i)=>{
+  const answers=group.map((p,k)=>{
+   const history=attempts(p,i),v=history.at(mode?-1:0)
+   return {p,k,history,v,ok:v!=null&&correct(d,v)}
+  })
+  const good=answers.filter(a=>a.ok).length,bad=answers.filter(a=>a.v!=null&&!a.ok).length
+  return {d,i,answers,good,bad}
+ })
+ const qs=all.filter(q=>where<0||q.d.l===where)
+ const lines=qs.flatMap(splitQuestion)
+ const wrong=lines.filter(x=>x.bad).sort((a,b)=>b.bad-a.bad||a.i-b.i||a.j-b.j)
+ const peak=wrong[0]?.bad||0
+ const hits=qs.reduce((s,q)=>s+q.good,0),miss=qs.reduce((s,q)=>s+q.bad,0)
+ $('Count').textContent='На уроке · '+group.length
+ $('Questions').setAttribute('aria-pressed',String(!byPupil))
+ $('Pupils').setAttribute('aria-pressed',String(byPupil))
+ $('Who').hidden=!byPupil
+ $('Sort').hidden=byPupil
+ const found=(k,list)=>list.filter(q=>q.answers[k].v!=null)
+ function score(k,list){
+  const done=found(k,list)
+  return [done.filter(q=>q.answers[k].ok).length,done.length]
+ }
+ const scroll=$('Scores').scrollLeft
+ $('Scores').innerHTML=group.length?'<p class="hpHint">Верно из числа ответов. Нажмите на результат, чтобы посмотреть работу ученика.</p><table><thead><tr><th>Ученик</th><th>Всего</th>'+rooms.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+group.map((p,k)=>{
+  let cells=''
+  for(let l=-1;l<5;l++){
+   const list=l<0?all:all.filter(q=>q.d.l===l)
+   const [ok,count]=score(k,list)
+   cells+='<td><button class="pick" data-person="'+k+'" data-room="'+l+'">'+(count?ok+' из '+count:'—')+'</button><span class="hpSub">'+count+' / '+list.length+' отв.</span></td>'
+  }
+  return '<tr><td>'+esc(p.name)+'<span class="hpSub">'+(p.joined?new Date(p.joined*1000).toLocaleTimeString('ru-RU'):'')+'</span></td>'+cells+'</tr>'
+ }).join('')+'</tbody></table>':'<p class="hpHint">Здесь появятся ученики, когда войдут в игру.</p>'
+ $('Scores').scrollLeft=scroll
+ $('Highlight').hidden=byPupil||!peak
+ const short=w=>w.length>35?w.slice(0,32)+'…':w
+ $('Highlight').innerHTML='<b>Для разбора</b> '+wrong.slice(0,3).map(x=>'<button data-jump="'+x.id+'">№ '+x.d.n+' · '+esc(short(x.word))+' · ✗ '+x.bad+'</button>').join(' ')
+ const host=$('Detail'),focus=document.activeElement
+ const active=host.contains(focus)?focus.id:''
+ function counts(ok,bad){
+  return [ok,bad,group.length-ok-bad].map((n,i)=>'<td class="hpNum hpValue '+['hpOK','hpNo',''][i]+(n?'':' hpZero')+'">'+n+'</td>').join('')
+ }
+ function line(x){
+  const {word,d,i,j,id,good,bad,data,key,idx}=x
+  const isOpen=openWords.has(id)
+  const meter=!data.length?'':'<span class="hpMeter" aria-hidden="true"><span style="width:'+good/group.length*100+'%"></span><span style="width:'+bad/group.length*100+'%"></span></span>'
+  const prefix=rank?'<span class="hpSub">'+rooms[d.l]+' · ЕГЭ № '+d.n+'</span>':''
+  const title=esc(word)
+  const keyText=keyDisplay(d,word,key)
+  const row='<tr class="hpLine'+(bad&&bad===peak?' hpHot':'')+'" data-key="'+id+'"><td class="hpNum">'+idx+'</td><td><button id="hpRow'+id+'" aria-expanded="'+isOpen+'"><span>'+prefix+title+'</span></button><span class="hpMobile">'+keyText+'</span>'+meter+'</td><td class="hpKey">'+keyText+'</td>'+counts(good,bad)+'</tr>'
+  if(!isOpen)return row
+  let info=rank?'<div class="hpHint">'+esc(prompts[d.n])+'</div>':''
+  if(multi(d))info+='<p>'+esc(sentence(d))+'</p>'
+  if(!data.length)info+='Пока нет ответов.'
+  for(const a of data.slice().sort((a,b)=>Number(a.ok)-Number(b.ok))){
+   const val=d.n===4?(a.value==='Выбрать'?'Выбрано':'Не выбрано'):a.value
+   info+='<div class="hpReply"><span>'+esc(a.p.name)+'</span><span class="'+(a.ok?'hpOK':'hpNo')+'">'+(a.ok?'✓ ':'✗ ')+esc(val)+'</span></div>'
+  }
+  return row+'<tr class="hpMore"><td colspan="'+(compact.matches?5:6)+'">'+info+'</td></tr>'
+ }
+ const head='<table><thead><tr><th class="hpNum">№</th><th>Слово или вопрос</th><th class="hpKey">Верный ответ</th><th class="hpNum"><span class="hpWide">Верно</span><span class="hpShort" aria-label="Верно">✓</span></th><th class="hpNum"><span class="hpWide">Ошиблись</span><span class="hpShort" aria-label="Ошиблись">✗</span></th><th class="hpNum"><span class="hpWide">Без ответа</span><span class="hpShort" aria-label="Без ответа">—</span></th></tr></thead><tbody>'
+ const box=(title,desc,rows)=>'<div class="hpBox"><div class="hpTitle"><h3>'+title+'</h3>'+(desc?'<p>'+desc+'</p>':'')+'</div>'+head+rows+'</tbody></table></div>'
+ function grouped(){
+  let out=''
+  for(const n of new Set(qs.map(q=>q.d.n))){
+   const list=qs.filter(q=>q.d.n===n)
+   let body=''
+   for(const q of list){
+    const items=lines.filter(x=>x.i===q.i&&(!only||x.bad))
+    if(!items.length)continue
+    if(multi(q.d)){
+     const label=q.d.n===4?esc(q.d.q):'Весь ряд'
+     body+='<tr class="hpQuestion"><th class="hpNum">'+number(q.i)+'</th><th>'+label+'</th><th class="hpKey"></th>'+counts(q.good,q.bad)+'</tr>'
+    }
+    body+=items.map(line).join('')
+   }
+   if(body)out+=box('<span class="hpTag">'+rooms[list[0].d.l]+'</span> ЕГЭ № '+n+' · '+names[n],prompts[n],body)
+  }
+  return out
+ }
+ function pupil(p,k){
+  if(who>=0&&k!==who)return ''
+  const [ok,count]=score(k,qs),bad=count-ok
+  if(only&&!bad)return ''
+  const expanded=openPupils.has(p.uid)
+  const report='<span class="hpReport"><b class="hpOK">Верно '+ok+'</b>　<b class="hpNo">Ошибок '+bad+'</b>　Без ответа '+(qs.length-count)+'</span>'
+  const top='<details class="hpPupil" data-k="'+k+'"'+(expanded?' open':'')+'><summary id="hpPerson'+k+'"><span><strong>'+esc(p.name)+'</strong>'+report+'</span></summary>'
+  const ans=(d,v)=>v==null?'—':'<span class="'+(correct(d,v)?'hpOK':'hpNo')+'">'+(correct(d,v)?'✓ ':'✗ ')+esc(decode(d,v))+'</span>'
+  let body=''
+  for(const {d,i,answers} of qs){
+   const {history,v,ok:pass}=answers[k]
+   if(only&&(pass||v==null))continue
+   const trail=history.length>1?'<span class="hpSub">Все попытки<br>'+history.map(x=>ans(d,x)).join(' → ')+'</span>':''
+   body+='<tr><td><span class="hpSub">'+rooms[d.l]+' · '+number(i)+' · ЕГЭ № '+d.n+'</span>'+esc(sentence(d))+'</td><td>'+ans(d,v)+trail+'</td><td>'+esc(keyOf(d))+'</td></tr>'
+  }
+  return top+'<table><thead><tr><th style="width:44%">Задание</th><th>Ответ ученика</th><th>Верный ответ</th></tr></thead><tbody>'+body+'</tbody></table></details>'
+ }
+ $('Note').textContent=byPupil?'Вопросов в выбранных комнатах · '+qs.length:'Ответов на задания · '+(hits+miss)+' из '+qs.length*group.length+'　·　С ошибкой · '+miss
+ $('Hint').textContent=byPupil?'Нажмите на имя, чтобы увидеть ответы и исправления. Каждый вопрос считается один раз.':'Нажмите на строку, чтобы увидеть ответы ребят. В столбцах — число учеников. Пропуски не считаются ошибками.'+(where===0||where===-1?' В № 4 не выбрать слово с неверным ударением — тоже верный ответ.':'')
+ const empty=!group.length?'Здесь появятся ученики, когда войдут в игру.':!(byPupil&&who>=0?found(who,qs).length:hits+miss)?'Пока нет ответов.':'Ошибок нет.'
+ let body=''
+ if(byPupil)body=group.map(pupil).join('')
+ else if(rank){
+  const sorted=only?wrong:[...wrong,...lines.filter(x=>!x.bad)]
+  if(sorted.length)body=box('Сначала больше ошибок','Слова и вопросы по числу ошибившихся учеников',sorted.map(line).join(''))
+ }else body=grouped()
+ host.innerHTML=body||'<div class="hpEmpty">'+empty+'</div>'
+ if(active)document.getElementById(active)?.focus({preventScroll:true})
+}
+$('Detail').addEventListener('toggle',e=>{
+ const item=e.target
+ if(!item.isConnected||!item.matches('details.hpPupil'))return
+ const id=group[+item.dataset.k]?.uid
+ if(item.open)openPupils.add(id);else openPupils.delete(id)
+},true)
+$('Detail').onclick=e=>{
+ const tr=e.target.closest('tr.hpLine')
+ if(!tr)return
+ const id=tr.dataset.key
+ if(openWords.has(id))openWords.delete(id);else openWords.add(id)
+ render()
+}
+$('Highlight').onclick=e=>{
+ const b=e.target.closest('[data-jump]')
+ if(!b)return
+ openWords.add(b.dataset.jump);render()
+ const row=$('Row'+b.dataset.jump)
+ row?.focus({preventScroll:true});row?.scrollIntoView({block:'center'})
+}
+$('Scores').onclick=e=>{
+ const b=e.target.closest('button.pick');if(!b)return
+ byPupil=true;$('Who').value=b.dataset.person;$('Where').value=b.dataset.room
+ openPupils.add(group[+b.dataset.person].uid);$('Bad').checked=false;$('Roster').open=false
+ render();$('Who').scrollIntoView({block:'center'})
+}
+$('Questions').onclick=()=>{byPupil=false;render()}
+$('Pupils').onclick=()=>{byPupil=true;render()}
+$('Who').onchange=()=>{const p=group[+$('Who').value];if(p)openPupils.add(p.uid);render()}
+for(const n of ['Where','Mode','Bad','Sort'])$(n).onchange=render
 function stop(){clearTimeout(timer);version++;$('Dash').hidden=true}
 function load(){
  clearTimeout(timer);const id=++version
+ openWords.clear();openPupils.clear();byPupil=false;$('Sort').selectedIndex=0;$('Mode').selectedIndex=0;
  session=rows[$('List').selectedIndex];last='';group=[];opts($('Who'),['Все ученики']);$('Where').selectedIndex=0;$('Bad').checked=false;render()
  $('Open').hidden=$('Close').hidden=true
  if(!session)return note('Нажмите «Начать урок», чтобы создать ссылки для группы.')

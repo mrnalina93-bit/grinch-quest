@@ -1,0 +1,27 @@
+::view-transition{overflow:hidden;background:#050d1c}
+::view-transition-group(root){animation-duration:320ms}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-old(root){animation:fadeOut 270ms ease-in-out both}
+::view-transition-new(root){animation:fadeOut 280ms 40ms ease-in-out reverse both}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+html[data-travel=room]::view-transition-group(root){
+  animation:passage 1150ms ease-in-out both;
+  background:
+    url('hp27-embers.svg') center / cover,
+    radial-gradient(ellipse at 50% 49%, #fff3cc 0%, #f6c277 3%, #c38d517d 12%, transparent 36%),
+    radial-gradient(ellipse at 45% 57%, #8da4ca70, transparent 47%),
+    radial-gradient(ellipse at center,#3d4259,#101932 58%,#040914);
+  background-position:center;
+}
+html[data-travel=room]::view-transition-old(root){animation:depart 1150ms ease-in-out both}
+html[data-travel=room]::view-transition-new(root){animation:arrive 1150ms ease-in-out both}
+@keyframes passage{from{background-size:100% 100%}to{background-size:174% 174%}}
+@keyframes depart{
+  from{opacity:1;transform:scale(1)}
+  53%,100%{opacity:0;transform:scale(1.19)}
+}
+@keyframes arrive{
+  0%,39%{opacity:0;transform:scale(.94);filter:blur(5px)}
+  84%{opacity:1;filter:blur(0)}
+  to{opacity:1;transform:scale(1);filter:blur(0)}
+}

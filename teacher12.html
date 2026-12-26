@@ -692,7 +692,7 @@ function load(){
  $('Open').hidden=$('Close').hidden=true
  if(!session)return note('Нажмите «Начать урок», чтобы создать ссылки для группы.')
  const current=session
- $('Open').href='hp27-guide-live.html#'+current.room
+ $('Open').href='hp27-guide-live.html?v=stars28#'+current.room
  note('Загружаем ответы…')
  async function poll(){
  if(version!==id)return

@@ -88,7 +88,120 @@ body.sheetOnlyAM>header,body.sheetOnlyAM #roomAM>:not(#interactiveAM),body.sheet
  #focusSheetAM.wideAM #listNamesAM{margin:0}
 }
 </style>
-<main><div id="hpDash" hidden>
+<main><div id="ogDash" hidden>
+<style>
+#ogDash{--pine:#165746;--muted:#526c64;--wine:#953844;color:#163f35;padding:0 0 52px;font:16px/1.48 system-ui}
+#ogDash *{box-sizing:border-box}
+#ogDash h2{color:#113c33;margin:6px 0;font:700 clamp(24px,2.2vw,32px)/1.22 Georgia,serif}
+#ogDash h3{margin:0 0 8px;font:700 22px/1.24 Georgia,serif}
+#ogDash .ogBar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#ogDash .ogEnds{justify-content:space-between}
+#ogDash .ogTag{display:block;color:#79602e;font:700 12px/1.35 system-ui;letter-spacing:1.55px;text-transform:uppercase;margin-top:8px}
+#ogDash button,#ogDash .ogBtn,#ogDash select,#ogDash input:not([type=checkbox]){background:white;border:1px solid #c9dcd2;color:#174e40;border-radius:11px;font:600 15px/1.35 system-ui;padding:10px 14px;text-decoration:none;margin:0;max-width:100%;min-width:0}
+#ogDash .ogBtn{display:inline-flex;align-items:center;justify-content:center}
+#ogDash button,#ogDash a{touch-action:manipulation}
+#ogDash button.on,#ogDash .ogBtn.on,#ogDash button:hover,#ogDash .ogBtn:hover{background:#155744;color:#fff;border-color:#155744}
+#ogDash button:focus-visible,#ogDash summary:focus-visible,#ogDash a:focus-visible{outline:3px solid #d59e49;outline-offset:3px}
+#ogDash button:disabled{opacity:.55;cursor:progress}
+#ogDash section{padding:clamp(14px,1.8vw,22px);background:white;border:1px solid #dbe7df;border-radius:18px;margin:14px 0}
+#ogDash p{margin:6px 0}
+#ogDash .hint,#ogDash .sub{font:400 14px/1.4 system-ui;color:var(--muted)}
+#ogDash #ogLink{padding:14px;background:#eef7f2;border:1px solid #d1e8dc;margin-top:12px;border-radius:14px}
+#ogDash #ogLink b{font-size:15px}
+#ogDash #ogURL{flex:1 1 270px;font-weight:400;background:#fff}
+#ogDash #ogStop{color:var(--wine)}#ogDash #ogStop:hover{background:var(--wine);color:white}
+#ogDash #ogStatus{font-size:14px;color:#49675f;margin:10px 0 0}
+#ogDash details>summary{cursor:pointer;line-height:1.5}
+#ogDash #ogRoster>summary{color:#164937}
+#ogDash #ogSolo{margin-top:10px}
+#ogDash #ogSolo>summary{font-size:14px;font-weight:500;color:var(--muted)}
+#ogDash .ogStats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+#ogDash .ogStats>div{border:1px solid #dbe7df;border-radius:16px;background:white;padding:13px 18px;font:500 14px/1.3 system-ui;color:#46655c}
+#ogDash .ogStats b{display:block;color:#12493b;font:700 30px Georgia,serif;margin-bottom:3px}
+#ogDash .ogStats>div:last-child b{color:var(--wine)}
+#ogDash .ogPane{overflow:auto;max-height:405px;margin-top:8px}
+#ogDash table{width:100%;border-spacing:0;border-collapse:separate;min-width:780px}
+#ogDash td,#ogDash th{font-size:14px;vertical-align:middle;border-bottom:1px solid #e2ebe6;padding:10px 8px;text-align:left;overflow-wrap:anywhere;white-space:normal;color:inherit}
+#ogDash th{background:#f3f8f6;position:sticky;top:0;z-index:1}
+#ogDash td:first-child,#ogDash th:first-child{position:sticky;left:0;min-width:136px;max-width:165px;background:#f7fbf9}
+#ogDash th:first-child{z-index:2}
+#ogDash .choice td{background:#e5f4ed}
+#ogDash .mark{padding:6px 9px;font-size:14px;white-space:nowrap}
+#ogDash .mark.err:not(:hover){color:var(--wine);background:#fff5ee;border-color:#f1d3c4}
+#ogDash .ogFilters{margin:12px 0}
+#ogDash input[type=checkbox]{accent-color:#16634e;width:18px;height:18px;vertical-align:middle}
+#ogDash .ogFilters label{font-size:15px;white-space:nowrap}
+#ogDash #ogReport{margin-top:12px;overflow-wrap:anywhere}
+#ogDash .ogItem{padding:13px 0;border-top:1px solid #dae7df}
+#ogDash .ogItem>summary{display:grid;grid-template-columns:1fr minmax(100px,160px) 25px;align-items:center;gap:14px;font-weight:500;list-style:none;padding:2px 6px}
+#ogDash .ogItem>summary::-webkit-details-marker{display:none}
+#ogDash .ogItem>summary:after{content:"＋";color:#166452;font-size:21px;text-align:center}
+#ogDash .ogItem[open]>summary:after{content:"−"}
+#ogDash .ogItem[open]>summary{background:#f1f8f5;border-radius:12px;padding:12px}
+#ogDash .ogItem>summary .sub{display:block;font-size:13px}
+#ogDash .ogItem summary span{min-width:0}
+#ogDash .ogPct{display:block;height:5px;border-radius:6px;background:#dfede6;margin-top:5px;overflow:hidden}
+#ogDash .ogPct span{display:block;height:100%;background:#a44949}
+#ogDash .ogBody{margin:12px 6px}
+#ogDash .ogBody p{margin:8px 0}
+#ogDash .ogText{font:19px/1.5 Georgia,serif;margin:12px 0}
+#ogDash .ogKey{padding:12px 16px;background:#f0f8f2;border-left:3px solid #327453;border-radius:0 10px 10px 0;margin:12px 0}
+#ogDash .ogErr{color:var(--wine)}#ogDash .ogOK{color:#196947}
+#ogDash .ogPerson{border-top:1px solid #e2ebe6;display:grid;grid-template-columns:minmax(120px,24%) 1fr;gap:12px;padding:9px 0}
+#ogDash .ogItem .ogPerson:first-child{border-top:0}
+#ogDash .ogSteps{line-height:1.55}
+#ogDash .ogSteps b{font-weight:600}
+#ogDash .ogFocus{margin-top:4px;padding:10px 13px;background:#fff7e6;color:#64471c;border-radius:10px}
+#ogDash .ogEmpty{padding:15px;background:#f3f8f6;border-radius:12px}
+#ogDash.present .ogPrivate{display:none!important}
+#ogDash.present .ogText{font-size:23px}
+#ogDash.present .ogItem summary{font-size:19px}
+@media(max-width:720px){
+ #ogDash .ogStats{grid-template-columns:1fr 1fr;gap:7px}
+ #ogDash .ogStats>div{padding:10px 12px;font-size:13px}#ogDash .ogStats b{font-size:24px}
+ #ogDash .ogItem>summary{grid-template-columns:minmax(0,1fr) 21px;gap:6px;padding:2px}
+ #ogDash .ogItem>summary:after{grid-column:2;grid-row:1}
+ #ogDash .ogItem>summary .rate{grid-column:1;grid-row:2}
+ #ogDash .ogPerson{display:block}#ogDash .ogBody{margin:10px 1px}
+ #ogDash .ogBar{gap:7px}#ogDash #ogLink{padding:10px}
+ #ogDash #ogLink>*{flex-basis:100%}#ogDash .ogFilters select{flex-grow:1}
+ #ogDash .ogBtn,#ogDash button,#ogDash select{font-size:14px;padding:9px 11px}
+}
+</style>
+<div class="ogBar ogEnds"><a href="#course/oge" class="ogPrivate">← Все уроки ОГЭ</a><button type="button" id="ogScreen">Показать группе</button></div>
+<span class="ogTag">ОГЭ　·　Игры и квесты</span>
+<h2>Гарри Поттер · За философским камнем</h2>
+<p class="hint">Пять комнат · 42 задания и финальное заклинание</p>
+<section class="ogPrivate">
+<div class="ogBar">
+<button id="ogStart" class="on">Начать урок</button>
+<select aria-label="История занятий ОГЭ" id="ogHistory" hidden></select>
+<a class="ogBtn" id="ogPlay" target="_blank" rel="noopener noreferrer" href="hogwarts-oge-guide.html">Просмотр игры ↗</a>
+<button id="ogStop" hidden>Завершить урок</button>
+</div>
+<div id="ogLink" hidden>
+<div class="ogBar"><b>Ссылка для учеников</b><select id="ogGate" aria-label="Что отправить ученикам"></select>
+<input type="text" readonly id="ogURL" aria-label="Ссылка на это занятие"><button class="on" id="ogCopy">Скопировать ссылку</button></div>
+<p class="hint" id="ogHow"></p></div>
+<p id="ogStatus" role="status"></p>
+<details id="ogSolo"><summary>Самостоятельная практика без сбора ответов</summary>
+<div class="ogBar"><a id="ogPractice" href="hogwarts-oge.html" target="_blank" rel="noopener noreferrer">Открыть игру для самостоятельной практики ↗</a><button id="ogCopySolo">Скопировать без статистики</button></div></details>
+</section>
+<div class="ogStats" id="ogStats"></div>
+<section class="ogPrivate" id="ogAttendance" hidden><details id="ogRoster" open><summary>Посещаемость и результаты по комнатам</summary>
+<p class="hint">В ячейке — сколько ответов верно из полученных. Нажми на результат, чтобы посмотреть работу ученика. Пропуски не считаются ошибками.</p>
+<div class="ogPane" id="ogScores"></div></details></section>
+<section>
+<div class="ogBar ogEnds"><h3 id="ogTitle">Что разобрать?</h3>
+<div class="ogBar"><button id="ogAll" class="on">По заданиям</button><button id="ogPup" class="ogPrivate">По ученикам</button></div></div>
+<div class="ogBar ogFilters">
+<select id="ogMode" aria-label="Попытка"><option>Первая попытка</option><option>После исправлений</option></select>
+<select id="ogWhere" aria-label="Комната"></select><select id="ogWho" class="ogPrivate" aria-label="Ученик"></select>
+<label><input type="checkbox" id="ogBad"> Только ошибки</label></div>
+<div id="ogNote" class="hint"></div><div id="ogReport"></div>
+</section>
+</div>
+<div id="hpDash" hidden>
 <style>
 #hpDash{color:#143e37;padding-bottom:50px}#hpDash h2{margin:12px 0}#hpDash section{padding:clamp(12px,2vw,24px);background:white;border-radius:20px;margin-top:16px}
 #hpDash .hpFlex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -211,7 +324,7 @@ let hubCourse='ege',viewMode='course',numChoice=0;
 const sheetsAM={ege:{6:'8-/',7:'22/',9:'9/',10:'10/',11:'11/',14:'grinch-quest/ege12-suffixes.html'},oge:{13:'oge-soch/',14:'4-5-oge/tire.html'}};
 sheetsAM.ege[29]='grinch-quest/grinch-ege-quest.html';sheetsAM.ege[30]='ege-soch/list.html';sheetsAM.oge[28]='grinch-quest/grinch-oge-quest.html';sheetsAM.oge[29]='cbc/';
 Object.values(liveSheetsAM).forEach(d=>{sheetsAM[d.course][d.index]='grinch-quest/'+d.slug+'.html'});
-const labelAM=c=>c==='ege'?'ЕГЭ':'ОГЭ',pathAM=(c,i)=>c==='ege'&&i===hpIndex?'#hp27':'#'+c+'/'+i;
+const labelAM=c=>c==='ege'?'ЕГЭ':'ОГЭ',pathAM=(c,i)=>c==='oge'&&i===ogIndex?'#hp27-oge':c==='ege'&&i===hpIndex?'#hp27':'#'+c+'/'+i;
 const courseLink=c=>'https://asmironenko.skillspace.ru/school/course/'+(c==='ege'?134762:134763)+'/constructor';
 function datesAM(c){return localStorage.getItem('planAM:'+c)||(c==='ege'?'2026-12-23':'2026-12-24')}
 function daysAM(){let today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Moscow'});
@@ -240,7 +353,7 @@ function listAM(c=hubCourse,m=viewMode,n=numChoice){
  let line=nums?'Задания '+nums.replaceAll(',',', '):'Без привязки к номеру';
  if(nums&&!nums.includes(','))line='Задание '+nums;
  let count=m==='number'&&!n?'№ '+nums.split(',')[0]:i>=16?'＋':String(i+1).padStart(2,'0');
- return '<a class="lessonAM" href="'+pathAM(c,i)+'"><span class="counterAM">'+count+'</span><span><b>'+esc(t)+'</b><br>'+badge+'<em>'+line+'</em></span><span class="typeAM">'+((i===14||c==='ege'&&i===hpIndex||liveSheetsAM[c+'/'+i])?'С аналитикой':sheetsAM[c][i]?'Рабочий лист':'Skillspace')+'</span><span>›</span></a>'
+ return '<a class="lessonAM" href="'+pathAM(c,i)+'"><span class="counterAM">'+count+'</span><span><b>'+esc(t)+'</b><br>'+badge+'<em>'+line+'</em></span><span class="typeAM">'+((i===14||c==='oge'&&i===ogIndex||c==='ege'&&i===hpIndex||liveSheetsAM[c+'/'+i])?'С аналитикой':sheetsAM[c][i]?'Рабочий лист':'Skillspace')+'</span><span>›</span></a>'
  }).join('')||'<p>Подходящих уроков пока нет. Выберите другую тему или вернитесь к программе.</p>';
 }
 function setExtras(c,i){
@@ -256,7 +369,7 @@ const sectionLabelsAM={theory:'Теория',practice:'Практика',game:'�
 const textKeyAM=x=>String(x||'').toLowerCase().replaceAll('ё','е').trim();
 const taskPathAM=(c,n)=>n?'#task/'+c+'/'+n:'#tasks/'+c;
 const pagePathAM=(c,m,n)=>m==='number'?taskPathAM(c,n):'#'+m+'/'+c;
-const isLiveAM=(c,i)=>i===14||!!(typeof liveSheetsAM!=='undefined'&&liveSheetsAM[c+'/'+i]);
+const isLiveAM=(c,i)=>i===14||c==='oge'&&i===ogIndex||!!(typeof liveSheetsAM!=='undefined'&&liveSheetsAM[c+'/'+i]);
 function linkAM(url){
  if(!url)return '';
  try{const u=new URL(url,location.href);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}
@@ -420,6 +533,9 @@ function routeAM(){
  let match=location.hash.match(/^#(ege|oge)\/(\d+)$/),c=match?.[1],i=Number(match?.[2]),item=catalog[c]?.[i];
  pv.dataset.ready='';if(shared)show();el('only').checked=true;people=false;clearTimeout(timer12);epoch++;real={};lesson12=null;
  hpScreen.stop()
+ ogScreen.stop()
+ if(location.hash==='#hp27-oge'||(c==='oge'&&i===ogIndex)){
+ el('libraryAM').hidden=el('roomAM').hidden=true;ogScreen.enter();return}
  if(location.hash==='#hp27'||(c==='ege'&&i===hpIndex)){
  el('libraryAM').hidden=el('roomAM').hidden=true;hpScreen.enter();return}
  el('libraryAM').hidden=!!item;el('roomAM').hidden=!item;
@@ -737,6 +853,225 @@ $('Close').onclick=async()=>{if(!confirm('Завершить приём отве
 const s=session;try{await api({op:'close',key:s.key});if(s===session&&!$('Dash').hidden)load()}catch{note('Не удалось завершить. Повторите ещё раз.')}}
 return {enter,stop}
 })()
+
+// ОГЭ • Квест от 27 декабря. Отдельная карточка и раздельная история при общей службе кабинета.
+const ogIndex=catalog.oge.length
+catalog.oge.push(['2,3,4,5,7,8,9,10,11,12','Гарри Поттер · За философским камнем',''])
+extraAM.oge[ogIndex]=[14.5,'Игры и квесты']
+sheetsAM.oge[ogIndex]='grinch-quest/hogwarts-oge.html'
+materialsAM.push({course:'oge',lesson:ogIndex,live:true,kind:'game',title:catalog.oge[ogIndex][1],nums:[2,3,4,5,7,8,9,10,11,12]})
+const ogScreen=(()=>{
+ const $=n=>el('og'+n), say=t=>$('Status').textContent=t
+ const rooms=['Пушок','Дьявольские силки','Крылатые ключи','Волшебные шахматы','Зеркало Еиналеж','Финал'],starts=[0,9,17,27,32,42]
+ const tasks=[{"l":0,"n":2,"t":"Грамматические основы","p":"Выбери все верно указанные грамматические основы. Номер ноты совпадает с номером предложения.","q":"(1) У люка лежал Пушок — трёхголовый пёс Хагрида. (2) Гарри достал флейту и посмотрел на Рона. (3) Пёс поднял головы и зарычал. (4) «Гарри, сыграй первую ноту!» — прошептала Гермиона. (5) В коридоре стало тихо.","o":["1) лежал Пушок","2) Гарри достал","3) пёс поднял и зарычал","4) Гарри сыграй","5) стало тихо"],"a":"024","e":"Ответ — 135. Во втором предложении Гарри достал и посмотрел, поэтому в указанной основе не хватает второго сказуемого. В реплике «Гарри, сыграй первую ноту!» слово «Гарри» — обращение. В пятом предложении «стало тихо» — главный член безличного предложения."},{"l":0,"n":3,"t":"Синтаксический анализ","p":"Выбери все верные характеристики предложений. Номер ноты совпадает с номером предложения.","q":"(1) У люка лежал Пушок — трёхголовый пёс Хагрида. (2) Гарри достал флейту и посмотрел на Рона. (3) Пёс поднял головы и зарычал. (4) «Гарри, сыграй первую ноту!» — прошептала Гермиона. (5) В коридоре стало тихо.","o":["1) Есть приложение","2) Есть вводное слово","3) Есть однородные сказуемые","4) В прямой речи есть обращение","5) Двусоставное предложение"],"a":"023","e":"Ответ — 134. «Трёхголовый пёс Хагрида» поясняет, кто такой Пушок. Это приложение, которое в конце предложения отделено тире. У слова «пёс» два сказуемых, «поднял» и «зарычал». Гермиона обращается к Гарри. В пятом предложении подлежащего нет."},{"l":0,"n":9,"t":"Словосочетания","p":"Замени выделенное словосочетание синонимичным. Исходная связь — управление. Нужна связь «согласование».","q":"Вместо нот из кармана Рона выпал <b>платок с узором<\/b>.","o":["платок с узорами","узорчатый платок"],"a":"1","e":"Узорчатый платок. Прилагательное меняется вместе с существительным. Сравни «узорчатого платка», «узорчатым платком»."},{"l":0,"n":9,"t":"Словосочетания","p":"Замени выделенное словосочетание синонимичным. Исходная связь — примыкание. Нужна связь «управление».","q":"Гарри <b>вызывающе смотрел<\/b> на Пушка, пока Рон искал ноты.","o":["смотрел с вызовом","дерзко смотрел"],"a":"0","e":"Смотрел с вызовом. Вместо наречия «вызывающе» ставим существительное в творительном падеже с предлогом. «Дерзко» — тоже наречие."},{"l":0,"n":9,"t":"Словосочетания","p":"Замени выделенное словосочетание синонимичным. Исходная связь — согласование. Нужна связь «управление».","q":"Перед первой нотой Гарри особенно нужна была <b>дружеская поддержка<\/b>.","o":["поддержка друзей","поддержка дружбы"],"a":"0","e":"Поддержка друзей. Гарри нужны друзья, которые его поддержат. «Поддержка дружбы» меняет смысл словосочетания."},{"l":0,"n":9,"t":"Словосочетания","p":"Замени выделенное словосочетание синонимичным. Исходная связь — управление. Нужна связь «примыкание».","q":"Лесничий Хагрид <b>жил в уединении<\/b> на опушке Запретного леса.","o":["жил в одиночестве","жил уединённо"],"a":"1","e":"Жил уединённо. Зависимое слово «уединённо» — неизменяемое наречие. В сочетании «жил в одиночестве» сохраняется управление."},{"l":0,"n":12,"t":"Лексический анализ","p":"Нажми на слово со значением «суматоха, неразбериха».","q":"Пушок чихнул. Началась сумятица, и Рон уронил флейту.","o":["Пушок","чихнул.","Началась","сумятица,","и","Рон","уронил","флейту."],"a":"3","e":"Сумятица — беспорядок, всеобщая растерянность. Из-за внезапного чиха Пушка все растерялись."},{"l":0,"n":12,"t":"Лексический анализ","p":"Нажми на слово со значением «нестройное сочетание музыкальных звуков».","q":"Резкий диссонанс флейты и арфы разбудил Пушка.","o":["Резкий","диссонанс","флейты","и","арфы","разбудил","Пушка."],"a":"1","e":"Диссонанс. Флейта и арфа звучали нестройно, поэтому Пушок проснулся."},{"l":0,"n":12,"t":"Лексический анализ","p":"Нажми на слово со значением «несмело, боязливо».","q":"Под звуки флейты Пушок уснул. Рон робко приподнял крышку люка.","o":["Под","звуки","флейты","Пушок","уснул.","Рон","робко","приподнял","крышку","люка."],"a":"6","e":"Робко. Слово показывает, как Рон приподнял крышку. Он боялся разбудить Пушка."},{"l":1,"n":8,"t":"Грамматические нормы","p":"Раскрой скобки и впиши одно слово в нужной форме.","q":"Чтобы срезать лозы, Гарри протянул руку к связке садовых (ножницы).","o":[],"a":"ножниц","e":"К связке чего? Ножниц. В родительном падеже множественного числа у слова «ножницы» нулевое окончание."},{"l":1,"n":8,"t":"Грамматические нормы","p":"Раскрой скобки и впиши одно слово в нужной форме.","q":"«Рон, у люка не оставалось ни (перчатка), ни щипцов!» — удивился Гарри.","o":[],"a":"перчаток","e":"Не оставалось чего? Перчаток. Это родительный падеж множественного числа. В форме «перчаток» появляется беглая о."},{"l":1,"n":8,"t":"Грамматические нормы","p":"Раскрой скобки и впиши одно слово в нужной форме.","q":"На стене рядом с люком висели старые (ключ).","o":[],"a":"ключи","e":"Висели что? Ключи. Слово «ключи» — подлежащее, поэтому нужно именительное множественного числа."},{"l":1,"n":7,"t":"Орфографический анализ","p":"На месте каких цифр пишется буква И?","q":"Рон пр_близился к лозам. Вдруг его палочка начала светит_ся. Стебли пр_жались к стене.","o":[],"a":"иьи","e":"Приблизился, прижались — пишем при-. Палочка начала что делать? Светиться. В вопросе есть ь, в глаголе тоже пишем ь. Буква И нужна на местах 1 и 3.","target":"И","blank":"13","soft":true},{"l":1,"n":7,"t":"Орфографический анализ","p":"Где пишется мягкий знак?","q":"Силки тянут_ся к Рону и цепляют_ся за рукав. Гермиона не дала им дотянут_ся до палочки.","o":[],"a":"––ь","e":"Силки что делают? Тянутся и цепляются. В вопросе нет ь, в обоих глаголах он тоже не нужен. Не дала что сделать? Дотянуться. Мягкий знак пишется только в третьем слове.","target":"Ь","blank":"3","soft":true},{"l":1,"n":7,"t":"Орфографический анализ","p":"На месте каких цифр пишется буква Е?","q":"Гермиона достала письм_нную инструкцию. Сова пр_летела к люку и уронила свёрток рядом со ст_ной.","o":[],"a":"еие","e":"Письменную — пишем суффикс -енн-. Прилетела — приставка при- передаёт приближение. Стеной — проверочное слово «сте́ны». Ответ для буквы Е — 13.","target":"Е","blank":"13"},{"l":1,"n":7,"t":"Орфографический анализ","p":"На месте каких цифр пишется буква О?","q":"Силки пр_ползли к ступенькам. Гермиона зажгла огонь у в_ды, и стебли перестали тянут_ся к Рону.","o":[],"a":"иоь","e":"Приползли — пишем при-. Воды́ проверяем словом «во́ды». Перестали что делать? Тянуться. В вопросе и в глаголе пишем ь. Буква О нужна на месте 2.","target":"О","blank":"2","soft":true},{"l":1,"n":7,"t":"Орфографический анализ","p":"На месте каких цифр пишется буква Я?","q":"Гермиона прот_нула Рону руку. У люка послышались г_лоса, и лозы начали пр_жиматься к стене.","o":[],"a":"яои","e":"Протянула — проверяем корень словом «тя́нет». Голоса — первый гласный проверяем словом «го́лос». Прижиматься — при- обозначает соприкосновение. Ответ для буквы Я — 1.","target":"Я","blank":"1"},{"l":2,"n":4,"t":"Пунктуационное правило","p":"В каком предложении тире отделяет приложение?","q":"","o":["Гарри Поттер — ловец Гриффиндора.","У люка остался Пушок — трёхголовый пёс Хагрида.","Гарри взял метлу, а Рон — фонарь."],"a":"1","e":"«Трёхголовый пёс Хагрида» — второе название Пушка. Основа «Пушок остался» уже есть. В первом примере тире разделяет подлежащее и сказуемое, в третьем заменяет слово «взял»."},{"l":2,"n":10,"t":"Анализ содержания текста","p":"Какое утверждение верно по тексту?","q":"Гарри принял стайку под потолком за птиц. Одно крылатое существо пролетело совсем близко. На миг в свете факела блеснули медные зубцы ключа.","o":["Сначала Гарри решил, что видит птиц.","Гарри сразу узнал в стайке ключи.","В свете факела блеснуло золотое перо."],"a":"0","e":"Слова «принял стайку под потолком за птиц» передают первое впечатление Гарри. Зубцы ключа он заметил позже."},{"l":2,"n":2,"t":"Грамматическая основа","p":"На каком ключе верно указана грамматическая основа?","q":"Над головой у Рона мелькнуло серебряное крыло.","o":["мелькнуло","серебряное крыло мелькнуло","крыло мелькнуло"],"a":"2","e":"Мелькнуло что? Крыло. Крыло что сделало? Мелькнуло. Слово «серебряное» отвечает на вопрос «какое?» и в основу не входит."},{"l":2,"n":5,"t":"Знаки препинания","p":"Какой знак пропущен?","q":"На скамье лежало всё для полёта<b class=\"cutmark\">…<\/b> очки, перчатки и три метлы.","o":["Двоеточие","Запятая","Тире"],"a":"0","e":"Сначала идёт обобщающее слово «всё», затем перечисление. Перед ним ставим двоеточие. На скамье лежало всё для полёта: очки, перчатки и три метлы."},{"l":2,"n":10,"t":"Анализ содержания текста","p":"Какое утверждение верно по тексту?","q":"Рон потянулся за золотым ключом. Гермиона указала на серебряную пластину вокруг замочной скважины. Гарри кивнул и погнался за серебряным ключом.","o":["Гермиона первой схватила золотой ключ.","Гарри выбрал ключ под цвет пластины.","Рон и Гарри погнались за одним ключом."],"a":"1","e":"Гермиона показала Гарри серебряную пластину. Он понял её подсказку и выбрал серебряный ключ. Рон тянулся к золотому."},{"l":2,"n":3,"t":"Синтаксический анализ","p":"Какую роль играет выделенное слово?","q":"«<b>Рон<\/b>, заходи слева!» — крикнул Гарри.","o":["Подлежащее","Обращение","Дополнение"],"a":"1","e":"Гарри зовёт Рона и даёт ему указание. Имя называет того, к кому обращаются. Поэтому после него ставим запятую."},{"l":2,"n":10,"t":"Анализ содержания текста","p":"Какое утверждение верно по тексту?","q":"Рон перекрыл ключу путь к окну. Гермиона преградила ему дорогу к потолку. Остался один выход — вниз, прямо к Гарри.","o":["Гарри ждал ключ у окна.","Гермиона направила ключ к потолку.","Рон и Гермиона вместе загнали ключ в ловушку."],"a":"2","e":"Рон закрыл путь к окну, Гермиона — к потолку. Друзья оставили ключу только один путь, прямо к Гарри."},{"l":2,"n":4,"t":"Пунктуационное правило","p":"В каком предложении запятыми выделено вводное слово?","q":"","o":["Ключ, кажется, сломал крыло.","Этот ключ, Рон, летит к тебе!","Гарри, Рон и Гермиона взлетели."],"a":"0","e":"«Кажется» выражает неуверенность. Во втором предложении «Рон» — обращение. В третьем перечислены однородные подлежащие."},{"l":2,"n":5,"t":"Знаки препинания","p":"Какой знак нужен перед союзом И?","q":"Гарри протянул руку <b class=\"cutmark\">…<\/b> и ключ забился в его ладони.","o":["Знак не нужен","Двоеточие","Запятая"],"a":"2","e":"Здесь две основы — «Гарри протянул» и «ключ забился». Союз И соединяет части сложного предложения, перед ним ставим запятую."},{"l":2,"n":10,"t":"Анализ содержания текста","p":"Какое утверждение верно по тексту?","q":"Гарри повернул ключ. Замок щёлкнул, но дверь осталась закрытой. Рон заметил засов и отодвинул его. Только тогда друзья увидели огромную шахматную доску.","o":["Дверь открылась сразу после щелчка.","Помимо замка дверь удерживал засов.","Гарри отодвинул засов до поворота ключа."],"a":"1","e":"После щелчка дверь оставалась закрытой. Открыть её удалось лишь после того, как Рон отодвинул засов."},{"l":3,"n":7,"t":"Орфографический анализ","p":"На месте каких цифр пишется буква И?","q":"Белый конь пр_близился к ладье и начал пятит_ся.","o":["еь","иь","и–"],"a":"1","e":"Приблизился — при- обозначает приближение. Начал что делать? Пятиться. Пишем ь перед -ся. Ответ для буквы И — 1.","target":"И","blank":"1"},{"l":3,"n":7,"t":"Орфографический анализ","p":"На месте каких цифр пишется буква Е?","q":"«После этой партии наши имена попадут в письм_нную летопись», — шепнул Рон и огл_нулся.","o":["ия","ея","еи"],"a":"1","e":"Письменную — пишем суффикс -енн-. Оглянулся — проверяем словом «гля́нул». Ответ для буквы Е — 1.","target":"Е","blank":"1"},{"l":3,"n":7,"t":"Орфографический анализ","p":"На месте каких цифр пишется буква Я?","q":"Рон огл_нулся и увидел, что фигуры пр_жались к стене.","o":["еи","яи","яе"],"a":"1","e":"Оглянулся — проверяем словом «гля́нул». Прижались — при- обозначает соприкосновение. Ответ для буквы Я — 1.","target":"Я","blank":"1"},{"l":3,"n":7,"t":"Орфографический анализ","p":"На месте каких цифр пишется буква Я?","q":"На доске наход_тся две ладьи. Они п_дняли копья одновременно.","o":["юо","яо","яа"],"a":"1","e":"Находиться — II спряжение, в третьем лице множественного числа окончание -ят. Подняли — пишем приставку под-. Ответ для буквы Я — 1.","target":"Я","blank":"1"},{"l":3,"n":7,"t":"Орфографический анализ","p":"На месте каких цифр пишется буква А?","q":"После хода коня фигуры начали расступат_ся. У короля за спиной показалась к_менная дверь.","o":["–а","ьа","ьо"],"a":"1","e":"Начали что делать? Расступаться. В инфинитиве пишем ь перед -ся. Каменная — проверяем словом «ка́мень». Ответ для буквы А — 2.","target":"А","blank":"2"},{"l":4,"n":3,"t":"Синтаксический анализ","p":"Что отделяет тире?","q":"У зеркала стоял Квиррелл — преподаватель Хогвартса.","o":["Тире стоит между подлежащим и сказуемым.","Тире отделяет приложение в конце предложения."],"a":"1","e":"Основа — «Квиррелл стоял». «Преподаватель Хогвартса» — второе название Квиррелла. Это приложение в конце предложения."},{"l":4,"n":11,"t":"Средства выразительности","p":"Найди сравнение","q":"В какой реплике свет сопоставлен с чем-то другим?","o":["От факела на стену упала тень.","Луч скользнул по раме, словно золотая змейка."],"a":"1","e":"Движение луча напоминает движение змейки. Два образа соединяет слово «словно». В первой реплике описана тень от факела."},{"l":4,"n":3,"t":"Синтаксический анализ","p":"Какую роль играет выделенное слово?","q":"«<b>Гарри<\/b>, взгляни в зеркало!» — велел Квиррелл.","o":["Это обращение.","Это подлежащее."],"a":"0","e":"Квиррелл обращается к Гарри. В прямой речи слово «Гарри» — обращение, его отделяем запятой."},{"l":4,"n":11,"t":"Средства выразительности","p":"Какой приём выделен?","q":"Перед зеркалом даже <b>тишина затаила дыхание<\/b>.","o":["Олицетворение","Сравнение"],"a":"0","e":"Затаить дыхание может человек. В этом предложении так ведёт себя тишина. Это олицетворение."},{"l":4,"n":10,"t":"Анализ содержания текста","p":"Что верно по тексту?","q":"В зеркале Гарри увидел себя. Двойник достал из кармана красный камень и подмигнул. Сам Гарри даже не шевельнулся.","o":["Гарри вынул камень и подмигнул своему отражению.","Камень показал двойник Гарри."],"a":"1","e":"Камень достал двойник. В последнем предложении прямо сказано, что Гарри даже не шевельнулся."},{"l":4,"n":11,"t":"Средства выразительности","p":"Найди метафору","q":"В какой реплике слово «море» употреблено переносно?","o":["Гарри вспомнил дом на скале посреди моря.","В зеркале вспыхнуло море огней."],"a":"1","e":"«Море огней» — метафора. Множество огней названо морем из-за сходства с огромным водным пространством. В первой реплике речь идёт о настоящем море."},{"l":4,"n":3,"t":"Синтаксический анализ","p":"Что соединяет союз И?","q":"Гарри подошёл к зеркалу <b>и<\/b> замер.","o":["Два однородных сказуемых.","Две части сложносочинённого предложения."],"a":"0","e":"Подлежащее одно — «Гарри». Что он сделал? Подошёл и замер. Однородные сказуемые соединены одиночным союзом, запятая не нужна."},{"l":4,"n":11,"t":"Средства выразительности","p":"Какой приём выделен?","q":"Камень в руке двойника сиял, <b>точно уголёк в камине<\/b>.","o":["Олицетворение","Сравнение"],"a":"1","e":"Блеск красного камня сопоставлен с сиянием уголька. Слово «точно» здесь можно заменить словами «словно» или «как»."},{"l":4,"n":11,"t":"Средства выразительности","p":"Найди олицетворение","q":"В какой реплике ветер ведёт себя как человек?","o":["За дверью ветер напевал Гарри колыбельную.","Ледяной ветер погасил последний факел у зеркала."],"a":"0","e":"Напевать колыбельную может человек. Ветру приписано человеческое действие. Потушить огонь ветер может и в действительности."},{"l":4,"n":11,"t":"Средства выразительности","p":"Найди метафору","q":"В какой реплике глагол передаёт чувство через образ огня?","o":["Над зеркалом горел факел.","В душе Гарри вспыхнула надежда."],"a":"1","e":"«Вспыхнула надежда» — метафора. Внезапное появление чувства уподоблено вспышке огня. Факел горит в прямом смысле."}]
+ tasks.push({l:5,t:'Заклинание',p:'Расположи пять кодовых слов в нужном порядке.',q:'',o:['ГОСТЬ','СНЕГ','ДОМ','ДЫМ','СОВА'],a:'14302',e:'Из частей СН, ОВ, ЫМ, ГО и ДОМ получается «С Новым годом!». Финал не входит в счёт за 42 задания.'})
+ const text=s=>String(s||'').replace(/<[^>]+>/g,'').trim()
+ const title=(d,i)=>d.l===5?'Финал · вне зачёта':rooms[d.l]+' · '+(i-starts[d.l]+1)+' из '+(starts[d.l+1]-starts[d.l])+' · ОГЭ № '+d.n
+ const noun=(n,one,two,many)=>n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?two:many
+ function decoded(d,v){
+  if(v==null)return 'Нет ответа'
+  v=String(v)
+  const opt=k=>text(d.o[k]??k)
+  if(d.l===5)return Array.from(v,opt).join(' → ')
+  if(d.l===0&&[2,3].includes(d.n))return [...v].map(k=>Number(k)+1).join('')+' · '+[...v].map(opt).join(' · ')
+  if(d.n===8)return v
+  if(d.n===7){
+   const letters=d.l===3?opt(v):v
+   const words=d.q.match(/[а-яё]*_[а-яё]*/gi)||[]
+   return words.map((w,j)=>{
+    const a=letters[j]||'?'
+    return w.replace('_',a==='–'?'':a)+(/т_ся$/i.test(w)?a==='–'?' (без ь)':a==='ь'?' (с ь)':'':'')
+   }).join(' · ')
+  }
+  if(d.l===4)return (v==='0'?'Гарри':'Квиррелл')+' · '+opt(v)
+  if(d.l===2)return 'Ключ '+(Number(v)+1)+' · '+opt(v)
+  if(d.n===12)return opt(v).replace(/[.,!?«»]/g,'')
+  return opt(v)
+ }
+ const attempts=(p,i)=>{
+  const pair=p.log?.[i],list=pair?.[1]?.length?pair[1]:pair?.[0]
+  return Array.isArray(list)?list.filter(x=>x!=null&&x!=='').map(String):[]
+ }
+ const correct=(d,v)=>v===d.a
+ function options(node,labels){node.replaceChildren(...labels.map((v,i)=>new Option(v,i-1)))}
+ options($('Where'),['Все комнаты',...rooms])
+ options($('Gate'),['Вся игра',...rooms.slice(0,5)])
+ let rows=[],session=null,version=0,timer,group=[],last='',present=false,byPerson=false
+ const pct=(n,total)=>total?Math.round(100*n/total)+'%':'—'
+ const count=(d,i,people,mode)=>people.map(p=>{
+  const seq=attempts(p,i),v=seq.at(mode?-1:0)
+  return {p,v,ok:correct(d,v),seq}
+ }).filter(a=>a.v!=null)
+ const answer=(d,v)=>'<span class="'+(correct(d,v)?'ogOK':'ogErr')+'">'+(correct(d,v)?'✓ ':'✗ ')+esc(decoded(d,v))+'</span>'
+ function sample(d){
+  const variants=d.l===0&&d.n===12||d.n===7&&d.l!==3||!d.o.length?'':'<p class="hint">'+d.o.map((t,i)=>esc((d.l===4?(i?'Квиррелл — ':'Гарри — '):d.l===2?(i+1)+') ':'')+text(t))).join('　·　')+'</p>'
+  return '<p><b>'+esc(text(d.p))+'</b></p>'+(d.q?'<div class="ogText">'+d.q.replace(/_/g,'…')+'</div>':'')+variants+
+   '<div class="ogKey"><b>Верный ответ</b>　'+esc(decoded(d,d.a))+'<p>'+esc(text(d.e))+'</p></div>'
+ }
+ function line(d,{p,seq},mode){
+  return '<div class="ogPerson"><b>'+esc(p.name)+'</b><div class="ogSteps">'+seq.map((v,n)=>{
+   const a=answer(d,v)
+   return n===(mode?seq.length-1:0)?'<b>'+a+'</b>':a
+  }).join(' → ')+'</div></div>'
+ }
+ function issue(d,v){
+  if(d.l===0&&(d.n===2||d.n===3))return [...d.a].filter(a=>!v.includes(a)).map(a=>'Пропустили «'+text(d.o[a])+'»').concat([...v].filter(a=>!d.a.includes(a)).map(a=>'Лишний выбор «'+text(d.o[a])+'»'))
+  if(d.n===7){
+   const words=d.q.match(/[а-яё]*_[а-яё]*/gi)||[],a=d.l===3?d.o[d.a]:d.a,b=d.l===3?d.o[v]||'':v
+   return words.flatMap((w,i)=>a[i]===b[i]?[]:['Проверьте «'+w.replace('_',a[i]==='–'?'':a[i])+'»'])
+  }
+  return ['Выбрали «'+decoded(d,v)+'»']
+ }
+ function render(){
+  const mode=$('Mode').selectedIndex,room=+$('Where').value,who=+$('Who').value
+  const filter=$('Bad').checked,people=byPerson&&who>=0?[group[who]].filter(Boolean):group
+  $('All').classList.toggle('on',!byPerson);$('Pup').classList.toggle('on',byPerson)
+  $('Who').hidden=!byPerson||!group.length||present
+  $('Title').textContent=byPerson?'Ответы учеников':'Что разобрать?'
+  $('Attendance').hidden=!group.length||present
+  const data=tasks.map((d,i)=>{
+   const sent=count(d,i,people,mode),bad=sent.filter(a=>!a.ok)
+   return {d,i,sent,bad}
+  }).filter(r=>room<0||r.d.l===room)
+  const scored=room<0?data.filter(r=>r.i<42):data
+  const total=scored.reduce((n,r)=>n+r.sent.length,0),bad=scored.reduce((n,r)=>n+r.bad.length,0)
+  const answered=new Set(data.flatMap(r=>r.sent.map(a=>a.p.uid))).size
+  $('Stats').innerHTML=[['На уроке',group.length],['Ответили в разделе',answered],[room<0?'Верно из полученных · без финала':'Верно из полученных',(total-bad)+' / '+total],['Заданий с ошибками',scored.filter(r=>r.bad.length).length]].map(([k,v])=>'<div><b>'+v+'</b>'+k+'</div>').join('')
+  if(present){$('Scores').replaceChildren()}
+  else if(group.length){
+   const table=group.map((p,k)=>{
+    const n=tasks.slice(0,42).filter((d,i)=>attempts(p,i).length).length
+    const status=n?(n===42?'Все 42 задания':n+' из 42'):p.working?'Начал работу':'Вошёл'
+    const t=p.joined?new Date(p.joined*1000).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):''
+    let cells=''
+    for(let l=-1;l<6;l++){
+     const a=tasks.flatMap((d,i)=>(l<0?i<42:d.l===l)?count(d,i,[p],mode):[]),ok=a.filter(x=>x.ok).length
+     cells+='<td>'+(a.length?'<button class="mark '+(ok<a.length?'err':'')+'" data-person="'+k+'" data-room="'+l+'" title="Показать ответы">'+(l===5?(ok?'✓':'✗'):ok+' / '+a.length)+'</button>':'—')+'</td>'
+    }
+    return '<tr class="'+(byPerson&&who===k?'choice':'')+'"><td><b>'+esc(p.name)+'</b><br><span class="sub">'+t+' · '+status+'</span></td>'+cells+'</tr>'
+   }).join('')
+   $('Scores').innerHTML='<table><thead><tr><th>Ученик</th><th>Верно</th>'+rooms.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+table+'</tbody></table>'
+  }else $('Scores').replaceChildren()
+  const keep=new Set([...$('Report').querySelectorAll('details[open]')].map(x=>Number(x.dataset.id)))
+  let list=data.filter(r=>r.sent.length&&(!filter||r.bad.length))
+  if(!byPerson)list.sort((a,b)=>b.bad.length-a.bad.length||b.bad.length/b.sent.length-a.bad.length/a.sent.length||a.i-b.i)
+  const hint=byPerson?'Стрелки показывают все попытки. Жирным выделена выбранная попытка.':'Сначала идут задания, где ошиблось больше ребят. Открой задание для разбора.'
+  $('Note').textContent=hint+' Пропуски не учитываются.'+(room<0?' Финал показан отдельно и в зачёт не входит.':'')
+  $('Report').innerHTML=list.map(({d,i,sent,bad})=>{
+   const n=bad.length,m=sent.length
+   const rate=noun(n,'ошибка','ошибки','ошибок')
+   const countBad=new Map()
+   bad.forEach(({v})=>issue(d,v).forEach(s=>countBad.set(s,1+(countBad.get(s)||0))))
+   const tips=[...countBad.entries()].sort((a,b)=>b[1]-a[1])
+   const priority=tips.length&&!present?'<div class="ogFocus">'+tips.map(([s,k])=>esc(s)+' · '+k+' из '+m).join('<br>')+'</div>':''
+   const l=byPerson&&who>=0?answer(d,sent[0].v):'<b>'+esc(d.t)+'</b> · '+esc(text(d.q||d.p).slice(0,106))+(text(d.q||d.p).length>106?'…':'')
+   const peopleLines=present?'':(filter?bad:sent).map(a=>line(d,a,mode)).join('')
+   return '<details class="ogItem" data-id="'+i+'" '+(keep.has(i)?'open':'')+'><summary><span><span class="sub">'+title(d,i)+'</span>'+l+'</span><span class="rate"><b class="'+(n?'ogErr':'ogOK')+'">'+(n?n+' '+rate:'Всё верно')+'</b><span class="sub">Ответов — '+m+' · '+pct(n,m)+' ошибок</span><span class="ogPct"><span style="width:'+pct(n,m)+'"></span></span></span></summary>'+
+    '<div class="ogBody">'+sample(d)+priority+peopleLines+'</div></details>'
+  }).join('')||'<div class="ogEmpty">'+(!group.length?'Здесь появятся ответы, как только ученики войдут в игру и проверят первое задание.':!total?'В этом разделе пока нет ответов.':'Среди полученных ответов ошибок нет.')+'</div>'
+ }
+ function clearReport(){ $('Report').replaceChildren();render() }
+ function setMode(person){byPerson=person;$('Who').value=-1;clearReport()}
+ $('All').onclick=()=>setMode(false)
+ $('Pup').onclick=()=>setMode(true)
+ for(const name of ['Where','Who'])$(name).onchange=clearReport
+ for(const name of ['Mode','Bad'])$(name).onchange=render
+ $('Scores').onclick=e=>{
+  const b=e.target.closest('button.mark');if(!b)return
+  byPerson=true;$('Who').value=b.dataset.person;$('Where').value=b.dataset.room;$('Bad').checked=false;clearReport()
+  $('Title').scrollIntoView({block:'start'})
+ }
+ function display(flag){
+  present=flag;$('Dash').classList.toggle('present',flag)
+  $('Screen').textContent=flag?'Вернуться в кабинет':'Показать группе'
+  options($('Who'),['Все ученики',...(flag?[]:group.map(p=>p.name))])
+  setMode(false)
+ }
+ $('Screen').onclick=()=>display(!present)
+ function invite(){
+  if(!session)return
+  const k=+$('Gate').value
+  const url=new URL('hogwarts-oge-group.html',location.href)
+  if(k>=0)url.searchParams.set('room',k+1)
+  url.hash=session.room
+  $('URL').value=url.href
+  $('Copy').textContent='Скопировать ссылку'
+  $('How').textContent=(k<0?'Одна ссылка на все пять комнат. Ребята переходят дальше сами.':'Только эта комната. Следующую ссылку отправь после разбора.')+' Имя и фамилия вводятся один раз в том же браузере.'
+ }
+ $('Gate').onchange=invite;$('URL').onclick=()=>$('URL').select()
+ async function copy(btn,url,input){
+  const old=input?'Скопировать ссылку':'Скопировать без статистики'
+  try{await navigator.clipboard.writeText(url);btn.textContent='✓ Скопировано'}
+  catch{if(input){input.select();btn.textContent='Скопируй выделенный адрес'}else prompt('Ссылка без статистики',url)}
+  setTimeout(()=>{if(btn.textContent!=='Скопировать ссылку')btn.textContent=old},2200)
+ }
+ $('Copy').onclick=()=>copy($('Copy'),$('URL').value,$('URL'))
+ $('CopySolo').onclick=()=>copy($('CopySolo'),$('Practice').href)
+ function stop(){clearTimeout(timer);version++;$('Dash').hidden=true}
+ function load(){
+  clearTimeout(timer);const id=++version
+  session=rows[$('History').selectedIndex];const current=session
+  last='';group=[];$('Mode').selectedIndex=$('Where').selectedIndex=$('Gate').selectedIndex=0;$('Bad').checked=false
+  $('Link').hidden=$('Stop').hidden=true;$('URL').value=''
+  $('Play').href='hogwarts-oge-guide.html';$('Play').textContent='Просмотр игры ↗'
+  display(false)
+  if(!current)return say('Нажми «Начать урок», чтобы получить ссылку для группы. В просмотре игры ответы не записываются.')
+  say('Загружаем ответы…')
+  async function poll(){
+   if(id!==version)return
+   try{
+    const x=await api({op:'read',key:current.key})
+    if(id!==version)return
+    const key=JSON.stringify(x.group||{})
+    if(last!==key){
+     const prev=group[+$('Who').value]?.uid
+     last=key;group=Object.entries(x.group||{}).map(([uid,p])=>({...p,uid})).sort((a,b)=>a.joined-b.joined)
+     options($('Who'),['Все ученики',...(present?[]:group.map(p=>p.name))]);$('Who').value=group.findIndex(p=>p.uid===prev)
+     render()
+    }
+    const closed=x.end*1000<=Date.now()
+    if(closed){
+     $('Link').hidden=$('Stop').hidden=true;$('URL').value='';$('Play').href='hogwarts-oge-guide.html';$('Play').textContent='Просмотр игры ↗'
+     return say('Урок завершён. Приём ответов закрыт. Результаты доступны в истории занятий.')
+    }
+    if($('Link').hidden){
+     invite();$('Link').hidden=$('Stop').hidden=false
+     $('Play').href='hogwarts-oge-guide.html#'+current.room
+     $('Play').textContent='Открыть игру ↗'
+    }
+    say('Приём открыт до '+new Date(x.end*1000).toLocaleTimeString('ru-RU')+' · Обновлено в '+new Date().toLocaleTimeString('ru-RU')+' · Для показа в Zoom открой игру в отдельной вкладке.')
+   }catch(e){if(version!==id)return;say(e.notice||'Нет связи с кабинетом. Повторяем запрос…');if(e.notice==='Урок не найден')return}
+   timer=setTimeout(poll,5000)
+  }
+  poll()
+ }
+ function enter(){
+  $('Dash').hidden=false
+  rows=list12.filter(x=>x.course==='oge'&&x.lesson==='hp27-oge')
+  $('History').replaceChildren(...rows.map((r,i)=>new Option(new Date(r.t).toLocaleString('ru-RU'),i)))
+  $('History').hidden=!rows.length;$('Solo').open=false;load();scrollTo(0,0)
+ }
+ $('History').onchange=load
+ $('Start').onclick=async function(){
+  this.disabled=true;$('Copy').disabled=true;$('Stop').disabled=true;say('Открываем урок…')
+  try{
+   const key=rnd(),x=await api({op:'start',key})
+   if(!/^[a-f0-9]{64}$/.test(x.room))throw Error()
+   const row={key,room:x.room,t:Date.now(),course:'oge',lesson:'hp27-oge',expires:x.expires}
+   const all=JSON.parse(localStorage.getItem('lessons12')||'[]')
+   localStorage.setItem('lessons12',JSON.stringify([row,...all]))
+   list12.unshift(row);if(!$('Dash').hidden)enter()
+  }catch(e){say(e.notice||'Не удалось начать урок. Проверь соединение и доступ к хранилищу.')}finally{this.disabled=false;$('Copy').disabled=false;$('Stop').disabled=false}
+ }
+ $('Stop').onclick=async function(){
+  if(!session||!confirm('Завершить приём ответов во всех пяти комнатах этого урока? Результаты сохранятся.'))return
+  const current=session;this.disabled=true
+  try{await api({op:'close',key:current.key});if(current===session&&!$('Dash').hidden)load()}
+  catch{say('Не удалось завершить. Повтори ещё раз.')}finally{this.disabled=false}
+ }
+ return {enter,stop}
+})()
+
 
 window.addEventListener('hashchange',routeAM);
 

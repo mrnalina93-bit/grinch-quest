@@ -20,7 +20,6 @@ const labels={
 };
 let all,exam,topic=0,chosen=[],byId,page=0,view=false,results=[],books=window.courseBank,timer;
 const tag=q=>q.v?'book':q.f?'fipi':'own',origin=q=>q.v?'Р. А. Дощинский · ЕГЭ 2027 · вариант '+q.v:q.f?'ФИПИ · '+q.f+(q.i.startsWith('o')?' · Решу ОГЭ № '+q.i.slice(1):''):'Авторские · Однажды на уроке';
-const ref=q=>q.i.startsWith('o')&&q.f?'<a target="_blank" rel="noopener" href="https://rus-oge.sdamgia.ru/problem?id='+q.i.slice(1)+'">'+E(origin(q))+' ↗</a>':E(origin(q));
 const text=q=>q.t?books[exam].texts[q.t]:'';
 const opt=(v,s)=>'<option value="'+v+'">'+E(s)+'</option>';
 function message(s){$('alert').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('alert').textContent='',7000)}
@@ -275,7 +274,7 @@ function card(q,k){
   let match=[...prompt.matchAll(/(?:Анализ содержания текста|Анализ средств выразительности|Лексический анализ|Укажите варианты ответов|Напишите сочинение|Из предложений \d+|В предложени(?:и|ях) \d+|13\.1\.)/g)].find(m=>m.index>300);
   if(match){context=prompt.slice(0,match.index);prompt=prompt.slice(match.index)}
  }
- return '<article data-id="'+id+'"><div class="bar"><strong>'+(view?(k+1)+'.　':'')+exam.toUpperCase().replace('EGE','ЕГЭ').replace('OGE','ОГЭ')+' · № '+q.n+'</strong><div class="row">'+(view?'<button data-move="-1" aria-label="Выше" '+(!k?'disabled':'')+'>↑</button><button data-move="1" aria-label="Ниже" '+(k===visible().length-1?'disabled':'')+'>↓</button>':'')+'<button class="outline" data-add>'+(view?'Убрать':addLabel(q))+'</button></div></div><div class="origin">'+ref(q)+'</div>'+
+ return '<article data-id="'+id+'"><div class="bar"><strong>'+(view?(k+1)+'.　':'')+exam.toUpperCase().replace('EGE','ЕГЭ').replace('OGE','ОГЭ')+' · № '+q.n+'</strong><div class="row">'+(view?'<button data-move="-1" aria-label="Выше" '+(!k?'disabled':'')+'>↑</button><button data-move="1" aria-label="Ниже" '+(k===visible().length-1?'disabled':'')+'>↓</button>':'')+'<button class="outline" data-add>'+(view?'Убрать':addLabel(q))+'</button></div></div><div class="origin">'+E(origin(q))+'</div>'+
  ((t||context)?'<details><summary>Читать исходный текст</summary><div class="passage">'+E(t||context)+'</div></details>':'')+
  (q.audio?'<button data-audio>Прослушать текст</button> <button class="outline" data-stop>Стоп</button><details><summary>Текст для чтения учителем</summary><div class="passage">'+E(q.audio)+'</div></details>':'')+
  '<div class="q">'+E(prompt)+'</div><div class="solve">'+(!q.long?'<form><input aria-label="Ответ" required autocomplete="off" placeholder="Ответ"><button>Проверить</button></form><div class="check" role="status"></div>':'<p>Развёрнутый ответ проверяет преподаватель.</p>')+

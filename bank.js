@@ -24,9 +24,202 @@ const ref=q=>q.i.startsWith('o')&&q.f?'<a target="_blank" rel="noopener" href="h
 const text=q=>q.t?books[exam].texts[q.t]:'';
 const opt=(v,s)=>'<option value="'+v+'">'+E(s)+'</option>';
 function message(s){$('alert').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('alert').textContent='',7000)}
+async function api(data){let r=await fetch('https://functions.yandexcloud.net/d4e7hnnq19salfmeiuiq',{method:'POST',body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error();let j=await r.json();if(j.error)throw Object.assign(Error(j.error),{notice:j.error});return j}
+const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[\ś.,;:!?«»"–—-]+/g,'');
+// Ссылки на варианты. Личный ключ учителя остаётся в этом браузере.
+const bankRnd=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');
+const bankDate=n=>new Date(n*1000).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+const examName=c=>c==='oge'?'ОГЭ':'ЕГЭ';
+const tasksFor=c=>new Map([...window.authored[c],...books[c].tasks].map(q=>[q.i,q]));
+const bankFail=e=>e.notice||'Не удалось связаться с сервером. Проверьте соединение и попробуйте ещё раз.';
+const asList=ids=>ids.join('.');
+if(document.body.hasAttribute('data-pupil')){
+ const [c,room,serial]=location.hash.slice(1).split('/');
+ if(!['ege','oge'].includes(c)||!/^[a-f0-9]{64}$/.test(room)||!serial){$('available').textContent='Попросите у преподавателя полную ссылку на вариант.';return}
+ exam=c;const ids=serial.split('.'),map=tasksFor(c),qs=ids.map(i=>map.get(i));
+ if(qs.some(q=>!q)||new Set(ids).size!==ids.length){$('available').textContent='Ссылка неполная. Откройте её из сообщения учителя.';return}
+ const store='variant:v2:'+room;
+ let user;try{user=JSON.parse(sessionStorage.getItem(store))}catch{}
+ const save=()=>{try{sessionStorage.setItem(store,JSON.stringify(user))}catch{}};
+ $('available').textContent=examName(c)+' · Заданий в варианте — '+qs.length;
+ const form=$('nameForm'),work=$('work'),intro=$('intro');
+ function paint(){
+  intro.hidden=true;work.hidden=false;
+  const printed=new Map();
+  $('questions').innerHTML=qs.map((q,i)=>{
+   let context='';
+   if(q.t){let seen=printed.get(q.t);context='<details '+(!seen?'open':'')+'><summary>Исходный текст'+(seen?' к заданию '+seen:'')+'</summary><div class="passage">'+E(text(q))+'</div></details>';if(!seen)printed.set(q.t,i+1)}
+   if(q.audio)context+='<button type="button" data-audio="'+i+'">Прослушать текст</button> <button type="button" data-stop>Стоп</button>';
+   return '<article><h3>'+(i+1)+'. Задание № '+q.n+'</h3>'+context+'<div class="q">'+E(q.q)+'</div><label class="ans">Ваш ответ'+(q.long?'<textarea rows="12" maxlength="4000" placeholder="Напишите текст здесь"></textarea>':'<input maxlength="90" autocomplete="off" spellcheck="false">')+'</label><p class="feedback"></p></article>'
+  }).join('');
+  const fields=[...$('questions').querySelectorAll('input,textarea')];
+  const info=$('submission'),send=$('handin');
+  function feedback(){
+   let right=0,auto=0,written=0;
+   fields.forEach((f,i)=>{
+    const q=qs[i],v=user.values[i]||'',msg=f.parentElement.nextElementSibling;
+    if(q.long){if(v.trim())written++;msg.textContent=v.trim()?'На проверке у учителя':'Нет ответа'}
+    else{auto++;let ok=good(q,v);right+=+ok;msg.textContent=ok?'✓ Верно':v.trim()?'Есть ошибка':'Нет ответа';msg.className='feedback '+(ok?'':'bad')}
+    f.disabled=true
+   });
+   send.hidden=true;$('acceptBlank').hidden=true;
+   info.textContent='Работа передана учителю.'+(auto?' Верно '+right+' из '+auto+'.':'')+(written?' На проверке у учителя — '+written+'.':'');
+  }
+  function count(){
+   const n=user.values.filter(v=>v?.trim()).length;
+   $('answered').textContent='Заполнено '+n+' из '+qs.length;
+   $('acceptBlank').hidden=n===qs.length||user.done||user.next>0;
+   send.disabled=!n;
+  }
+  fields.forEach((f,i)=>{
+   f.value=user.values[i]||'';
+   f.oninput=()=>{user.values[i]=f.value;$('allowSkip').checked=false;info.textContent='';save();count()};
+  });
+  count();
+  if(user.done)feedback();
+  else if(user.next){fields.forEach(f=>f.disabled=true);send.textContent='Продолжить отправку';info.textContent='Часть ответов уже передана.'}
+  $('questions').onclick=e=>{
+   let b=e.target.closest('button');if(!b)return;
+   if(!window.speechSynthesis){info.textContent='Браузер не поддерживает чтение вслух. Попросите учителя прочитать текст.';return}
+   speechSynthesis.cancel();
+   if(b.hasAttribute('data-audio')){let u=new SpeechSynthesisUtterance(qs[+b.dataset.audio].audio);u.lang='ru-RU';u.rate=.88;speechSynthesis.speak(u)}
+  };
+  send.onclick=async()=>{
+   if(user.done||send.disabled)return;
+   if(!user.next&&fields.some(f=>!f.value.trim())&&!$('allowSkip').checked){
+    info.textContent='Остались пустые поля. Заполните их или отметьте «Сдать с пропусками».';return
+   }
+   send.disabled=true;fields.forEach(f=>f.disabled=true);
+   try{
+    const packets=[];
+    for(const [i,q] of qs.entries()){
+     const v=(user.values[i]||'').trim().replace(/\r?\n/g,'↵');
+     const parts=v?v.match(/[\s\S]{1,20}/gu).map(s=>'['+s+']'):['[]'];
+     const count=Math.ceil(parts.length/14);
+     for(let p=0;p<count;p++)packets.push([q.i,String(count),...parts.slice(p*14,(p+1)*14)]);
+    }
+    for(let i=user.next;i<packets.length;i++){
+     info.textContent='Передаём ответы · '+(i+1)+' из '+packets.length+'. Не закрывайте страницу.';
+     await api({op:'send',key:room,names:user.names,token:user.token,i,seq:i+2,ans:packets[i]});
+     user.next=i+1;save()
+    }
+    user.done=true;save();feedback()
+   }catch(e){
+    info.textContent=bankFail(e)+' Ответы сохранены в этой вкладке.';send.disabled=false;send.textContent='Продолжить отправку';
+    if(!user.next)fields.forEach(f=>f.disabled=false)
+   }
+  };
+ }
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const names=[$('last').value,$('first').value].map(v=>v.trim().replace(/ +/g,' '));
+  if(!names.every(v=>/^\p{L}+(?:[ '’‑-]\p{L}+)*$/u.test(v))){$('joinStatus').textContent='Введите фамилию и имя буквами.';return}
+  user={names,token:bankRnd(),values:qs.map(()=>''),next:0,done:false};
+  $('joinStatus').textContent='Открываем вариант…';$('join').disabled=true;
+  try{
+   await api({op:'send',key:room,names,token:user.token,i:-1,seq:1,ans:['join']});save();paint()
+  }catch(e){$('joinStatus').textContent=bankFail(e)}
+  finally{$('join').disabled=false}
+ };
+ if(user?.names)paint();else intro.hidden=false;
+ window.addEventListener('hashchange',()=>location.reload());
+ return
+}
+const roomFile='variants:teacher:v2';
+let assigned=[],current=null,autoPoll,revision=0;
+const readRooms=()=>{try{return JSON.parse(localStorage.getItem(roomFile))||[]}catch{return []}};
+function populate(selected){
+ assigned=readRooms().filter(r=>r.exam===exam&&(!r.expires||r.expires*1000>Date.now()));
+ $('sentCount').textContent='Мои работы · '+assigned.length;
+ $('sent').innerHTML=assigned.map(r=>opt(r.room,r.title+' · '+bankDate(r.created))).join('');
+ if(selected)$('sent').value=selected;
+ $('sent').hidden=!assigned.length;
+ $('roomTools').hidden=!assigned.length;
+ $('emptyWork').hidden=!!assigned.length;
+}
+const shareURL=r=>new URL('variant.html#'+r.exam+'/'+r.room+'/'+asList(r.ids),location.href).href;
+function drawResults(r,group){
+ const who=Object.values(group||{}),qs=r.ids.map(i=>byId.get(i));
+ const stats=qs.map((q,i)=>({n:i+1,sent:0,right:0,skip:0,task:q}));
+ const expanded=new Set([...$('answers').querySelectorAll('details[open]')].map(e=>e.dataset.detail));
+ const students=who.map((person,j)=>{
+  let completed=0,marked=0,right=0,essay=0,received=0,cursor=0;
+  let sections=stats.map((s,i)=>{
+   const q=s.task,packet=person.log?.[cursor]?.[0];
+   if(!q||!Array.isArray(packet)||packet[0]!==q.i||packet.length<3)return '';
+   const size=Number(packet[1]);
+   if(!Number.isInteger(size)||size<1||size>15)return '';
+   const pages=Array.from({length:size},(_,k)=>person.log?.[cursor+k]?.[0]);
+   cursor+=size;
+   if(pages.some(arr=>!Array.isArray(arr)||arr[0]!==q.i||Number(arr[1])!==size))return '';
+   const value=pages.flatMap(arr=>arr.slice(2)).map(z=>z.slice(1,-1)).join('').replaceAll('↵','\n');
+   received++;s.sent++;
+   const ok=value&&!q.long&&good(q,value);
+   if(value){completed++;if(q.long)essay++;else marked++}else s.skip++;
+   if(ok){s.right++;right++}
+   return '<p><b>'+s.n+'. № '+q.n+' · '+(!value?'Пропуск':q.long?'Проверить вручную':ok?'Верно':'Ошибка')+'</b><br><span class="longText">'+E(value||'—')+'</span>'+(!q.long&&!ok?'<br>Верный ответ — '+E(q.a.replaceAll('|',' / ')):'')+'</p>'
+  }).join('');
+  return '<details data-detail="s'+j+'"><summary>'+E(person.name||'Ученик')+' · '+(received===qs.length?'Сдано':received?'Передаёт ответы':'Приступил')+' · Заполнено '+completed+' из '+qs.length+' · Верно '+right+' из '+marked+(essay?' · На проверке '+essay:'')+'</summary>'+sections+'</details>'
+ }).join('');
+ const tasks=stats.map(s=>'<details data-detail="t'+s.n+'"><summary>'+s.n+'. № '+s.task.n+' · Ответили '+(s.sent-s.skip)+(s.task.long?' · Развёрнутый ответ':' · Ошиблись '+(s.sent-s.skip-s.right))+' · Пропустили '+s.skip+'</summary><div class="longText">'+E(s.task.q)+'\n\n'+E(s.task.a.replaceAll('|',' / '))+'\n'+E(s.task.x)+'</div></details>').join('');
+ const html='<h3>По ученикам · '+who.length+'</h3>'+(students||'<p>Пока никто не открыл работу.</p>')+'<h3>По заданиям · '+qs.length+'</h3>'+tasks;
+ if($('answers').dataset.stamp===String(revision)&&$('answers')._html===html)return;
+ $('answers').innerHTML=html;$('answers').dataset.stamp=String(revision);$('answers')._html=html;
+ for(const d of $('answers').querySelectorAll('details'))d.open=expanded.has(d.dataset.detail)
+}
+function stopReports(){revision++;clearTimeout(autoPoll);current=null;$('answers').replaceChildren();$('workLink').value='';$('roomState').textContent=''}
+async function showRoom(){
+ stopReports();
+ const seq=revision,r=assigned.find(x=>x.room===$('sent').value);
+ if(!r)return;
+ current=r;$('workLink').value=shareURL(r);$('roomState').textContent='Проверяем ответы…';$('copyWork').textContent='Скопировать ссылку';$('endWork').hidden=true;
+ async function check(){
+  try{
+   const data=await api({op:'read',key:r.key});
+   if(seq!==revision)return;
+   let end=data.end*1000<=Date.now();
+   $('roomState').textContent=(end?'Приём ответов завершён':'Приём ответов до '+bankDate(data.end))+(r.expires?' · Результаты до '+bankDate(r.expires):'');
+   $('endWork').hidden=end;drawResults(r,data.group);if(end)return
+  }catch(e){if(seq!==revision)return;$('roomState').textContent=bankFail(e)}
+  autoPoll=setTimeout(check,7000)
+ }
+ await check()
+}
+$('assign').onclick=async()=>{
+ const ids=visible().map(q=>q.i),c=exam;
+ if(!ids.length)return;
+ if(ids.length>50||ids.length+14*visible().filter(q=>q.long).length>75)return message('Разделите работу на две ссылки. Для одного варианта выберите до 50 заданий, в том числе не более четырёх развёрнутых ответов.');
+ const title=$('workTitle').value.trim()||examName(c)+' · Заданий '+ids.length;
+ const button=$('assign');button.disabled=true;button.textContent='Создаём ссылку…';
+ try{
+  localStorage.setItem(roomFile,JSON.stringify(readRooms()));
+  const key=bankRnd(),res=await api({op:'start',key});
+  if(!res.room)throw Error();
+  const row={title,ids,key,room:res.room,expires:res.expires,created:Math.floor(Date.now()/1000),exam:c};
+  localStorage.setItem(roomFile,JSON.stringify([row,...readRooms()]));
+  if(c===exam){
+   populate(row.room);$('sentBox').open=true;showRoom();$('sentBox').scrollIntoView({block:'start'});$('workTitle').value=''
+  }
+ }catch(e){message(e.notice||'Не удалось создать ссылку. Проверьте сеть и разрешите браузеру сохранять данные.')}
+ finally{button.disabled=false;button.textContent='Создать ссылку для ученика'}
+};
+$('sentBox').ontoggle=()=>{if(!$('sentBox').open)stopReports();else if(!current){populate($('sent').value);showRoom()}};
+$('sent').onchange=showRoom;
+$('copyWork').onclick=async()=>{
+ $('workLink').select();
+ try{await navigator.clipboard.writeText($('workLink').value);$('copyWork').textContent='✓ Скопировано'}catch{message('Скопируйте выделенную ссылку вручную.')}
+};
+$('endWork').onclick=async()=>{
+ if(!current||!confirm('Завершить приём ответов? Вы по-прежнему сможете просмотреть результаты.'))return;
+ const r=current;
+ try{await api({op:'close',key:r.key});if(current===r)showRoom()}catch(e){message(bankFail(e))}
+};
+
 function start(){
  window.speechSynthesis?.cancel();
+ stopReports();$('sentBox').open=false;
  exam=location.hash==='#oge'?'oge':'ege';topic=0;view=false;
+ populate();
  $('back').href='teacher12.html#course/'+exam;
  for(let c of ['oge','ege'])$(c).classList.toggle('active',exam===c);
  all=[...window.authored[exam],...(books?.[exam].tasks||[])].sort((a,b)=>a.n-b.n);
@@ -68,7 +261,7 @@ $('pick').onclick=()=>{
 };
 $('whole').onclick=()=>{add(all.filter(q=>q.v===+$('edition').value));view=true;draw()};
 $('clear').onclick=()=>{if(confirm('Убрать все доступные задания из этого варианта?')){chosen=chosen.filter(i=>!byId.has(i));persist();draw()}};
-const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[\ś.,;:!?«»"–—-]+/g,'');
+
 function good(q,s){
  const set=exam==='oge'?[2,3,5,6,7,10,11].includes(q.n):[2,3,4,9,10,11,12,13,14,15,16,17,18,19,20,21,23,24].includes(q.n);
  const f=v=>set?[...norm(v)].sort().join(''):norm(v);

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Банк заданий · Однажды на уроке</title><link rel="stylesheet" href="bank.css"></head>
+<body><header><div class="wrap bar"><a id="back" href="teacher12.html">← Кабинет</a><b>Однажды на уроке…</b><div class="tabs"><a href="#ege" id="ege">ЕГЭ</a><a href="#oge" id="oge">ОГЭ</a></div></div></header>
+<main class="wrap">
+<div class="bar head"><div><small>РУССКИЙ ЯЗЫК</small><h1>Банк заданий</h1></div><button id="basket">Мой вариант · 0</button></div>
+<div class="unlock bar"><div><b id="available"></b><div id="info"></div></div>
+</div>
+<p id="alert" role="status"></p>
+<div class="layout"><aside>
+<h2>Задания</h2><div id="topics"></div>
+<div class="sources">Материалы курса<br><a href="https://fipi.ru/ege/otkrytyy-bank-zadaniy-ege" target="_blank" rel="noopener">Открытый банк ЕГЭ ↗</a><br><a href="https://fipi.ru/oge/otkrytyy-bank-zadaniy-oge" target="_blank" rel="noopener">Открытый банк ОГЭ ↗</a><br><a href="https://rus-oge.sdamgia.ru/prob_catalog" target="_blank" rel="noopener">Решу ОГЭ ↗</a></div></aside>
+<div class="main">
+<div id="filters"><select id="topic" aria-label="Задание"></select><div class="row"><input type="search" id="search" placeholder="Слово, фраза или код задания" aria-label="Поиск"><select aria-label="Источник" id="source"></select><select id="edition" aria-label="Вариант сборника" hidden></select></div>
+<div class="row pick"><label>Количество <input type="number" id="qty" value="10" min="1" max="100" step="1"></label><button id="pick">Добавить случайные</button><button class="outline" id="whole" hidden>Добавить весь вариант</button></div></div>
+<div class="bar title"><h2 id="caption"></h2><span id="found"></span></div>
+<div id="tools" hidden><div class="row"><button id="print">Печать для ученика</button><button class="outline" id="keys">С ответами</button><button class="outline" id="save">Скачать без ответов</button><button id="clear" class="erase">Очистить</button></div><p>Порядок заданий можно изменить стрелками. Список сохраняется в этом браузере.</p></div>
+<div id="cards"></div><div class="bar" id="pager"><button class="outline" id="prev">← Назад</button><span id="page"></span><button class="outline" id="next">Дальше →</button></div>
+</div></div>
+</main><div id="paper"></div><script src="bank-original.js"></script><script src="bank-content-0.js"></script><script src="bank-content-1.js"></script><script src="bank-content-2.js"></script><script src="bank-content-3.js"></script><script src="bank-content-4.js"></script><script src="bank-content-5.js"></script><script src="bank-content-6.js"></script><script src="bank-content-7.js"></script><script src="bank-content-8.js"></script><script src="bank-content-9.js"></script><script src="bank-content.js"></script><script src="bank.js"></script></body></html>
